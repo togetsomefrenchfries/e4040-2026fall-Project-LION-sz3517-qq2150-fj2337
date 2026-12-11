@@ -1,4 +1,6 @@
+import json
 import math
+import time
 from pathlib import Path
 
 import numpy as np
@@ -156,6 +158,24 @@ model.compile(
     metrics=["accuracy"],
 )
 
+# -----------------------------
+# Save settings and results
+# -----------------------------
+settings = {
+    "seed": SEED,
+    "batch_size": BATCH_SIZE,
+    "epochs": EPOCHS,
+    "initial_learning_rate": INITIAL_LR,
+    "momentum": MOMENTUM,
+    "channels": CHANNELS,
+    "train_samples": int(len(x_train)),
+    "validation_samples": int(len(x_val)),
+    "tensorflow_version": tf.__version__,
+}
+
+with open(output_dir / "settings.json", "w", encoding="utf-8") as f:
+    json.dump(settings, f, indent=2)
+
 callbacks = [
     keras.callbacks.ModelCheckpoint(
         filepath=str(output_dir / "best_model.keras"),
@@ -170,6 +190,13 @@ callbacks = [
 ]
 
 print("\nStarting RepVGG training...")
+print("Training samples:", len(x_train))
+print("Validation samples:", len(x_val))
+print("Epochs:", EPOCHS)
+print("Results directory:", output_dir)
+
+start_time = time.perf_counter()
+
 history = model.fit(
     train_ds,
     validation_data=val_ds,
@@ -178,9 +205,22 @@ history = model.fit(
     verbose=1,
 )
 
+elapsed = time.perf_counter() - start_time
 best_epoch = int(np.argmax(history.history["val_accuracy"]) + 1)
 best_val_accuracy = float(max(history.history["val_accuracy"]))
 
+summary = {
+    "training_and_validation_seconds": elapsed,
+    "best_epoch": best_epoch,
+    "best_validation_accuracy": best_val_accuracy,
+}
+
+with open(output_dir / "summary.json", "w", encoding="utf-8") as f:
+    json.dump(summary, f, indent=2)
+
 print("\nTraining completed.")
+print(f"Total training + validation time: {elapsed:.1f} seconds")
 print(f"Best epoch: {best_epoch}")
 print(f"Best validation accuracy: {best_val_accuracy:.4f}")
+print("Best model:", output_dir / "best_model.keras")
+print("Training log:", output_dir / "training_log.csv")
