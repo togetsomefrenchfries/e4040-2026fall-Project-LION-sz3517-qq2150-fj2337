@@ -1,11 +1,15 @@
+﻿import json
 from pathlib import Path
 
 import numpy as np
+import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers
 
 INPUT_MODEL = Path("results/repvgg/best_model.keras")
 OUTPUT_DIR = Path("results/repvgg_fusion")
+SPLIT_FILE = Path("data/cifar10_split.npz")
+BATCH_SIZE = 128
 CHANNELS = [32, 64, 128, 256]
 
 
@@ -140,6 +144,104 @@ source_model = keras.models.load_model(INPUT_MODEL, compile=False)
 print("Fusing the full model...")
 fused_model = build_fused_model(source_model)
 
+# Get classifier inputs so we can compare actual pre-softmax logits.
+source_classifier = source_model.get_layer("classifier")
+source_features_model = keras.Model(
+    source_model.input,
+    source_classifier.input,
+)
+fused_logits_model = keras.Model(
+    fused_model.input,
+    fused_model.get_layer("fused_logits").output,
+)
+
+classifier_kernel, classifier_bias = source_classifier.get_weights()
+
+# Load the validation split and training-set normalization statistics.
+(x_all, y_all), _ = keras.datasets.cifar10.load_data()
+split = np.load(SPLIT_FILE)
+
+val_indices = split["val_indices"]
+mean = split["mean"].astype(np.float32)
+std = split["std"].astype(np.float32)
+
+max_logit_error = 0.0
+max_probability_error = 0.0
+matching_predictions = 0
+original_correct = 0
+fused_correct = 0
+total = 0
+
+print(f"Comparing models on {len(val_indices)} validation images...")
+
+for start in range(0, len(val_indices), BATCH_SIZE):
+    indices = val_indices[start:start + BATCH_SIZE]
+
+    x = x_all[indices].astype(np.float32) / 255.0
+    x = (x - mean) / std
+    y = y_all[indices].reshape(-1)
+
+    features = source_features_model(x, training=False)
+    original_logits = (
+        tf.linalg.matmul(features, classifier_kernel) + classifier_bias
+    ).numpy()
+
+    original_probabilities = source_model(x, training=False).numpy()
+
+    fused_logits = fused_logits_model(x, training=False).numpy()
+    fused_probabilities = fused_model(x, training=False).numpy()
+
+    max_logit_error = max(
+        max_logit_error,
+        float(np.max(np.abs(original_logits - fused_logits))),
+    )
+    max_probability_error = max(
+        max_probability_error,
+        float(np.max(np.abs(original_probabilities - fused_probabilities))),
+    )
+
+    original_predictions = np.argmax(original_probabilities, axis=1)
+    fused_predictions = np.argmax(fused_probabilities, axis=1)
+
+    matching_predictions += int(
+        np.sum(original_predictions == fused_predictions)
+    )
+    original_correct += int(np.sum(original_predictions == y))
+    fused_correct += int(np.sum(fused_predictions == y))
+    total += len(indices)
+
+agreement = matching_predictions / total
+original_accuracy = original_correct / total
+fused_accuracy = fused_correct / total
+
+# Save the fused model for later testing and benchmarking.
 fused_path = OUTPUT_DIR / "fused_model.keras"
 fused_model.save(fused_path)
+
+results = {
+    "dataset": "validation",
+    "number_of_images": total,
+    "max_absolute_logit_error": max_logit_error,
+    "max_absolute_probability_error": max_probability_error,
+    "matching_predictions": matching_predictions,
+    "prediction_agreement": agreement,
+    "original_accuracy": original_accuracy,
+    "fused_accuracy": fused_accuracy,
+}
+
+with open(OUTPUT_DIR / "validation_equivalence.json", "w", encoding="utf-8") as f:
+    json.dump(results, f, indent=2)
+
+print("\nFull-model fusion check completed.")
+print(f"Images checked: {total}")
+print(f"Maximum absolute logit error: {max_logit_error:.8f}")
+print(f"Maximum probability error: {max_probability_error:.8f}")
+print(f"Prediction agreement: {matching_predictions}/{total} = {agreement:.4%}")
+print(f"Original validation accuracy: {original_accuracy:.4%}")
+print(f"Fused validation accuracy: {fused_accuracy:.4%}")
 print(f"Fused model saved: {fused_path}")
+
+if max_logit_error > 1e-3 or agreement < 1.0:
+    print("\nPlease inspect these results before benchmarking.")
+else:
+    print("\nThe two models agree within the chosen check threshold.")

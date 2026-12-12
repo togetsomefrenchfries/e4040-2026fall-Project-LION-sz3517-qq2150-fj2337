@@ -1,0 +1,11 @@
+{
+  "dataset": "CIFAR-10 official test set",
+  "number_of_images": 10000,
+  "baseline_accuracy": 0.8987,
+  "repvgg_accuracy": 0.8848,
+  "fused_accuracy": 0.8848,
+  "repvgg_minus_baseline_percentage_points": -1.3900000000000023,
+  "matching_predictions": 10000,
+  "prediction_agreement": 1.0,
+  "max_absolute_logit_error": 1.9073486328125e-05
+}
