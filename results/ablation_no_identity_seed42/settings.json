@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "batch_size": 64,
+  "epochs": 50,
+  "initial_learning_rate": 0.01,
+  "momentum": 0.9,
+  "channels": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "train_samples": 45000,
+  "validation_samples": 5000,
+  "tensorflow_version": "2.22.0"
+}

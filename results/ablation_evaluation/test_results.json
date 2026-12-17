@@ -1,0 +1,16 @@
+{
+  "dataset": "CIFAR-10 official test set",
+  "analysis": "exploratory ablation",
+  "training_seed": 42,
+  "number_of_images": 10000,
+  "models": {
+    "no_1x1": {
+      "correct": 8947,
+      "test_accuracy": 0.8947
+    },
+    "no_identity": {
+      "correct": 8900,
+      "test_accuracy": 0.89
+    }
+  }
+}
