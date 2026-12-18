@@ -1,0 +1,32 @@
+{
+  "tensorflow_version": "2.22.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "devices": [
+    "/physical_device:CPU:0"
+  ],
+  "precision": "float32",
+  "execution_mode": "tf.function; output converted to NumPy",
+  "warmup_runs_per_model": 20,
+  "timed_runs_per_model": 100,
+  "latency_statistic": "median",
+  "throughput_calculation": "batch size divided by median batch latency",
+  "results": [
+    {
+      "batch_size": 1,
+      "original_median_latency_ms": 2.603500004624948,
+      "original_images_per_second": 384.0983284899425,
+      "fused_median_latency_ms": 2.016449987422675,
+      "fused_images_per_second": 495.92105246217875,
+      "latency_speedup": 1.2911304623788913
+    },
+    {
+      "batch_size": 64,
+      "original_median_latency_ms": 32.721699972171336,
+      "original_images_per_second": 1955.8886015833457,
+      "fused_median_latency_ms": 23.82815003511496,
+      "fused_images_per_second": 2685.8988173939133,
+      "latency_speedup": 1.3732371134120849
+    }
+  ]
+}
