@@ -44,3 +44,27 @@ Tested environment: Windows, Python 3.13, TensorFlow 2.22.0 CPU. Install `pip in
 6. `python src/benchmark_repvgg.py` benchmarks original and fused seed-42 graphs on the same CPU with float32, warmup, 100 repeated runs and batch sizes 1 and 64. `python src/plot_training.py` makes the seed-42 curves.
 
 To reproduce the oneDNN-disabled timing in a separate copy, run `python -c "import os, runpy; os.environ['TF_ENABLE_ONEDNN_OPTS']='0'; runpy.run_path('src/benchmark_repvgg.py', run_name='__main__')"` from the repository root. This sets the flag before importing TensorFlow. The script writes `benchmark_results.json`. The notebook uses the archived files ending in `_first.json`, `_second.json` and `_onednn_off.json`.
+
+## Recorded results
+
+| Model | Seed 42 | Seed 123 | Mean test accuracy | Sample SD (pp) |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline | 89.87% | 89.63% | 89.75% | 0.17 |
+| RepVGG | 88.48% | 88.36% | 88.42% | 0.08 |
+| Remove 1x1 branch | 89.47% | 88.51% | 88.99% | 0.68 |
+| Remove identity branch | 89.00% | 89.15% | 89.08% | 0.11 |
+
+The full model averaged 1.33 percentage points below the baseline. The SD describes two seeds on one split. Mean elapsed training and validation time was 50.78 minutes for the baseline and 78.23 minutes for the full model. The runs were recorded separately under variable system load.
+
+With oneDNN disabled, fusion reduced median latency relative to the unfused checkpoint by 22.55% at batch size 1 and 27.18% at batch size 64. This benchmark did not time the plain baseline.
+
+For seed 42, fused and unfused RepVGG agree on all 10,000 test predictions, with maximum absolute logit difference 0.00001907. This is an empirical check, not a guarantee for all inputs.
+
+The benchmark JSONs in `results/benchmark/` preserve both default-oneDNN runs and a run with `TF_ENABLE_ONEDNN_OPTS=0`; the default batch-1 latency was unexpectedly high, and its cause is unresolved. Compare original and fused latencies only within the same setting. Throughput is batch size divided by median batch latency, including conversion of outputs to NumPy.
+
+`results/` contains checkpoints, logs, summary JSONs and figures. Model weights are under GitHub's 100 MB individual-file limit. CIFAR-10 is downloaded, not stored in the repository. `project.ipynb` is the main results notebook; executable Python scripts reside in `src/`.
+
+## References
+
+- X. Ding et al., *RepVGG: Making VGG-style ConvNets Great Again*, CVPR 2021, https://arxiv.org/abs/2101.03697; reference implementation https://github.com/DingXiaoH/RepVGG.
+- A. Krizhevsky et al., CIFAR-10, https://www.cs.toronto.edu/~kriz/cifar.html.
