@@ -1,4 +1,6 @@
-# Supplementary RepVGG experiments
+# Archived RepVGG experiments
+
+The table numbers in this guide refer to the earlier supplementary study. The current [report](../E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf) uses the [TensorFlow B0 records](../results/tensorflow_b0/) for its analyses on pages 6–8.
 
 These are AI-assisted research scripts, separated from Team LION's original TensorFlow project. The independent model is in [network.py](network.py). It follows [Ding et al., Sections 3 and 4](https://arxiv.org/pdf/2101.03697). Only the reference comparison imports the authors' model. No author source files, pretrained weights, lab credentials or raw images are distributed here.
 
