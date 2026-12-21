@@ -1,0 +1,106 @@
+[
+  {
+    "dataset": "cifar10",
+    "branches": "full",
+    "epoch": 18,
+    "source_checkpoint_sha256": "e1483697b9f39fb78bd95de73ccc24ae9258cf53a83adf4f67a927f2cae38719",
+    "model_tensors": 374,
+    "deployment_parameters": 13070858,
+    "files": {
+      "best.weights.h5": "50af66b8fad34b60bf7e5f79aaf5ddb094bcd8e741af75bf6ec6a53262b7067c",
+      "deploy.keras": "543fb1888f74962869e143ebb0510ca61b4cbbf0b8fc26096ac08726a5e3c073",
+      "predictions.npz": "0c48f18e852f106396d15256d8c775c2ff2db03ebec52acd5203342b5a95d5f9"
+    }
+  },
+  {
+    "dataset": "cifar10",
+    "branches": "no_1x1",
+    "epoch": 18,
+    "source_checkpoint_sha256": "2fa991d064711a455c24ca3a332f70ff7acb2858410fa63b3fe3129c16a8d929",
+    "model_tensors": 234,
+    "deployment_parameters": 13070858,
+    "files": {
+      "best.weights.h5": "58e8b3e2557f4e905efb1f3bc18461f73faa55ef65ff835adf1a28cfe6cdbfbc",
+      "deploy.keras": "35192b8bc2e2a8e4d73cd9086fdf66324e802199800ebda2313aa798b3ba4e35",
+      "predictions.npz": "0e319c1f7b96545504eda04d87e92d964bd2b85995ab51c15f346601cd5ee2a8"
+    }
+  },
+  {
+    "dataset": "cifar10",
+    "branches": "no_identity",
+    "epoch": 20,
+    "source_checkpoint_sha256": "8e7921c23311cc4286cde7d863de9b6cbc27bf229618a4727e6e78d152c3c8ca",
+    "model_tensors": 282,
+    "deployment_parameters": 13070858,
+    "files": {
+      "best.weights.h5": "7c845e81a86f0c02dce87090fd65578732cdf7c32390e4a964d64c0b6ea3ce5b",
+      "deploy.keras": "79b506ac2c05838079958714dccfe81c6f9068b883fdbed47a563b1cdbd8c0b0",
+      "predictions.npz": "5f66ac33909ba3cfbdeaed2bb11ccbfabd35c86e21b44469e92d0052bc5079a6"
+    }
+  },
+  {
+    "dataset": "cifar10",
+    "branches": "plain",
+    "epoch": 19,
+    "source_checkpoint_sha256": "a4244c3a304fbaf3446a8c557a4e6a48a17c1e3d61723eac23f90983a5a33afa",
+    "model_tensors": 142,
+    "deployment_parameters": 13070858,
+    "files": {
+      "best.weights.h5": "48a5546bfe364f4905692db07837ffdd3487775b47db70cd08349f1e79d4c992",
+      "deploy.keras": "57d90a2175ac5ea7a0cd95b0d6cf062319314e0a3eac846cdba51ea36f46c45f",
+      "predictions.npz": "fe4c1153b6b527b22e0b294ddfa2acf70633f10b444519126317620cfa135a49"
+    }
+  },
+  {
+    "dataset": "imagenet100",
+    "branches": "full",
+    "epoch": 10,
+    "source_checkpoint_sha256": "dbc2d562318f1833708a467b5a9ff34810de54fd6383f088bbc4f35b09da4c04",
+    "model_tensors": 374,
+    "deployment_parameters": 13186148,
+    "files": {
+      "best.weights.h5": "ba4df802fe203f65f3282c4f678253a54fe0793b4779f6d2465092988e2f2e9b",
+      "deploy.keras": "8a7f8dc907ff753f0936a46ba2b7d2204ff76d13543789ca3f2af0dbe345a45a",
+      "predictions.npz": "1e6f70d387861c033116687115a761d4924494da11a82ee51d2459b76c8f56ce"
+    }
+  },
+  {
+    "dataset": "imagenet100",
+    "branches": "no_1x1",
+    "epoch": 10,
+    "source_checkpoint_sha256": "ffa63fa2ecbf8baa7c6dabf9629be3fd404c96737221796c4e62de95131cbbd5",
+    "model_tensors": 234,
+    "deployment_parameters": 13186148,
+    "files": {
+      "best.weights.h5": "70cb874be025f3d7d4725479b092c3887eecf94f9ac47349e7e369461e5c1b6b",
+      "deploy.keras": "f2e29135f7b934306d6671648fcfc0c68263cff1037b4b3cf72f1b13470362d1",
+      "predictions.npz": "df217283bec2596b7a31a154d700835449393b721cf4a1b0afa257f34e45ae40"
+    }
+  },
+  {
+    "dataset": "imagenet100",
+    "branches": "no_identity",
+    "epoch": 10,
+    "source_checkpoint_sha256": "9ee9648ff43c87534ea2d39bf2c268f3fddf52219ce42a424eb36219da0e417e",
+    "model_tensors": 282,
+    "deployment_parameters": 13186148,
+    "files": {
+      "best.weights.h5": "10c12351b29e605b0043890a7886f9a2703d11b13d297b03291d34604eff0062",
+      "deploy.keras": "dec7a271be94d864c640fedd8b833325730103222c77d98fcaac8f2cdfccd967",
+      "predictions.npz": "9d7a3186b24053fdec86b4aeb6098b259c72b5f63efbc819c23e47ef0aa2174b"
+    }
+  },
+  {
+    "dataset": "imagenet100",
+    "branches": "plain",
+    "epoch": 10,
+    "source_checkpoint_sha256": "f93b4d9622d662d53b6bd1f8efe7f4848c7b445bb895b8f9ba443054973ed854",
+    "model_tensors": 142,
+    "deployment_parameters": 13186148,
+    "files": {
+      "best.weights.h5": "2e557a06c74244eb61a290d47d120758591781291740893df4eac86a4d62d71d",
+      "deploy.keras": "74aa2e549ca1c724a0f53b62feafd78bccac623789d8f81f99826bf7ad2f2f94",
+      "predictions.npz": "f170013a9aad137e33ade68249d9f0bda61457e1a193bfd928bdb937b2c6b623"
+    }
+  }
+]
