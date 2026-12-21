@@ -5,3 +5,5 @@ __pycache__/
 /supplement/upstream/
 /supplement/work/
 /.venv-supplement/
+/runs/tf/
+/images/

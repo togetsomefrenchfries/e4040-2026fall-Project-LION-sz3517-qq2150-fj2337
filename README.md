@@ -10,6 +10,27 @@ The second line gives the intended Classroom50 project name. The GitHub reposito
 
 We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch RepVGG-style network. Both have two blocks in each of four stages (32, 64, 128, 256 channels). Training uses 45,000 CIFAR-10 samples, a stratified 5,000-image validation split and the official 10,000-image test set. Splits and normalization statistics are stored in `data/cifar10_split.npz`. Source data are downloaded by `tensorflow.keras.datasets.cifar10` from https://www.cs.toronto.edu/~kriz/cifar.html (Keras download mirror).
 
+## TensorFlow replication of the full RepVGG architecture
+
+[TensorFlow implementation and commands](tf_repvgg/README.md) · [Saved measurements](results/tensorflow_b0/) · [Paper, Tables 2, 3 and 6](https://arxiv.org/pdf/2101.03697)
+
+The new TensorFlow/Keras package implements the complete **28-block RepVGG-B0**. Stage depths are 1, 4, 6, 16 and 1. The default model has 224 × 224 inputs and 1,000 outputs. Its deployment graph contains 28 biased 3 × 3 convolutions, no batch normalization or branch additions, and 14,339,048 parameters including the classifier. The package also provides A0–A2, B1–B3 and grouped variants. It requires no PyTorch code or weights.
+
+Run `python -m tf_repvgg.verify` from the repository root to test full-size forward propagation, gradients, conversion and Keras serialization with synthetic inputs. Run `python results/tensorflow_b0/check.py` to verify the separate real-data experiments offline. The new implementation and experiment tools were written with AI assistance after the course report. The PDF's existing Tables VI–IX describe the earlier PyTorch experiments.
+
+### TensorFlow B0 results on the lab accelerator
+
+Each row uses one training seed (42). The four configurations share the same training budget within each dataset. The ImageNet subset keeps the original 224 × 224 input and five downsampling steps. The CIFAR-10 adaptation changes the first stride to 1. Both tasks replace the classifier. The standard 1,000-class model was [checked separately on the accelerator](results/tensorflow_b0/verification_dcu.json) with synthetic inputs.
+
+| Evaluation | Plain | + 1×1 only | + Identity only | Full | Full minus plain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CIFAR-10 test, 20 epochs | 52.87% | 70.17% | 83.82% | 81.16% | +28.29 pp |
+| 100-class ImageNet subset validation, 10 epochs | 4.70% | 4.56% | 23.12% | 18.31% | +13.61 pp |
+
+We selected the CIFAR-10 checkpoint by validation accuracy and scored it on all 10,000 test images. On the 100-class subset we used the final checkpoint at step 1,000 and excluded four duplicate or overlapping validation images, leaving 4,996. Across all eight runs, fusion preserved 59,984 of 59,984 predicted labels. One seed and shorter schedules limit comparisons with the paper’s ImageNet-1K benchmark.
+
+[Training curves and held-out results](results/tensorflow_b0/accuracy.png) · [Runtime and file checksums](results/tensorflow_b0/environment.json) · [Regenerate the plot](results/tensorflow_b0/plot.py)
+
 ## Repository layout
 
 ```text
@@ -22,6 +43,7 @@ We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch Re
 |-- data/
 |   `-- cifar10_split.npz
 |-- src/                         # Preparation, training, fusion and evaluation
+|-- tf_repvgg/                   # Full TensorFlow model family, training, fusion and tests
 |-- supplement/                  # Separate PyTorch training and verification tools
 `-- results/
     |-- baseline_*/              # Plain classifier runs
@@ -30,6 +52,7 @@ We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch Re
     |-- final_evaluation/        # CIFAR-10 test results
     |-- benchmark/               # CPU inference measurements
     |-- figures/                 # Learning curves
+    |-- tensorflow_b0/           # New TensorFlow B0 logs, measurements and predictions
     `-- supplement/              # Logs, manifests and per-image predictions
 ```
 

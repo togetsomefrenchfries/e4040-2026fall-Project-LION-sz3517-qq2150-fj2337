@@ -1,0 +1,31 @@
+{
+  "variant": "B0",
+  "branches": "plain",
+  "seed": 42,
+  "epochs": 20,
+  "batch": 256,
+  "steps_per_epoch": 176,
+  "lr": 0.1,
+  "schedule": "cosine",
+  "weight_decay": 0.0001,
+  "momentum": 0.9,
+  "optimizer": "SGD",
+  "classes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "input_size": 32,
+  "tensorflow": "2.18.0",
+  "keras": "3.12.1",
+  "device": "/job:localhost/replica:0/task:0/device:GPU:0",
+  "dataset": "cifar10",
+  "excluded_val": 0
+}
