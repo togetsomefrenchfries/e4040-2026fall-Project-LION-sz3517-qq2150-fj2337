@@ -81,8 +81,10 @@ Team LION reported **21 tasks and 72 hours** across four weeks. Each member cont
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Shangyi Zhou (sz3517) | 7 | 12 h | 4 h | 8 h | 24 h | 33.33% |
 | Qing Qin (qq2150) | 7 | 13 h | 4 h | 7 h | 24 h | 33.33% |
-| Fangzhuo Jin (fj2337) | 7 | 10 h | 6 h | 8 h | 24 h | 33.33% |
-| **Total** | **21** | **35 h** | **14 h** | **23 h** | **72 h** | **100%** |
+| Fangzhuo Jin (fj2337) | 7 | 14 h | 6 h | 4 h | 24 h | 33.33% |
+| **Total** | **21** | **39 h** | **14 h** | **19 h** | **72 h** | **100%** |
+
+Jin’s 14 coding hours include the four hours of notebook programming and environment setup in FJ6. His four writing hours cover FJ7.
 
 ### Four-week work log
 
