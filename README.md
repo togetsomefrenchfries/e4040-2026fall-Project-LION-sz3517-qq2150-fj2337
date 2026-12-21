@@ -6,7 +6,18 @@ e4040-2026fall-Project-LION-sz3517-qq2150-fj2337
 **Team LION · ECBM E4040 · Fall 2026**<br>
 The second line gives the intended Classroom50 project name. The original Classroom repository was assigned group number 35.
 
-[Project repository](https://github.com/togetsomefrenchfries/test) · [Project report](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf) · [Results notebook](project.ipynb) · [TensorFlow B0 measurements](results/tensorflow_b0/)
+[Project repository](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35) · [Project report](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf) · [Results notebook](project.ipynb) · [TensorFlow B0 measurements](results/tensorflow_b0/)
+
+## Start here
+
+The main reproduction is the 28-block TensorFlow RepVGG-B0. The [report](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf#page=6) and [notebook](project.ipynb) compare four branch configurations on two datasets. All eight sets of [weights and fused classifiers](results/tensorflow_b0/README.md) are in this private repository. No external model download or retraining is needed.
+
+1. From the repository root, use a fresh Python 3.10 environment and run `python -m pip install -r tf_repvgg/requirements.txt`. This environment covers B0 and the results notebook. The earlier compact training scripts have a separate [setup](#setup).
+2. Run `python results/tensorflow_b0/check.py` to recompute all eight scores from predictions. For a quick check, only NumPy is needed.
+3. Start `jupyter lab project.ipynb`. Run all cells to review the compact baseline, compare B0 with the paper, check the model files and test fusion. Section 6 starts the B0 study. See [training and data instructions](tf_repvgg/README.md) for the optional training runs.
+4. See [team contributions](#team-contributions), [file responsibilities](#file-responsibilities) and [development records](DEVELOPMENT.md) for the division of work and the history of the different repositories.
+
+### Earlier eight-block experiment
 
 We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch RepVGG-style network. Both have two blocks in each of four stages (32, 64, 128, 256 channels). Training uses 45,000 CIFAR-10 samples, a stratified 5,000-image validation split and the official 10,000-image test set. Splits and normalization statistics are stored in `data/cifar10_split.npz`. Source data are downloaded by `tensorflow.keras.datasets.cifar10` from https://www.cs.toronto.edu/~kriz/cifar.html (Keras download mirror).
 
@@ -20,10 +31,11 @@ Run `python -m tf_repvgg.verify` from the repository root to test full-size forw
 
 ### TensorFlow B0 results on the lab accelerator
 
-Each row uses one training seed (42). The four configurations share the same training budget within each dataset. The ImageNet subset keeps the original 224 × 224 input and five downsampling steps. The CIFAR-10 adaptation changes the first stride to 1. Both tasks replace the classifier. The standard 1,000-class model was [checked separately on the accelerator](results/tensorflow_b0/verification_dcu.json) with synthetic inputs.
+Our two rows use one training seed (42). The first row is the published reference from [Ding et al., Table 6](https://arxiv.org/pdf/2101.03697#page=8). Compare the effect of each branch within a row because the class counts and training budgets differ. The four configurations share the same training budget within each dataset. The ImageNet subset keeps the original 224 × 224 input and five downsampling steps. The CIFAR-10 adaptation changes the first stride to 1. Both tasks replace the classifier. The standard 1,000-class model was [checked separately on the accelerator](results/tensorflow_b0/verification_dcu.json) with synthetic inputs.
 
 | Evaluation | Plain | + 1×1 only | + Identity only | Full | Full minus plain |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| Paper, ImageNet-1K, 120 epochs | 72.39% | 73.15% | 74.79% | 75.14% | +2.75 pp |
 | CIFAR-10 test, 20 epochs | 52.87% | 70.17% | 83.82% | 81.16% | +28.29 pp |
 | 100-class ImageNet subset validation, 10 epochs | 4.70% | 4.56% | 23.12% | 18.31% | +13.61 pp |
 
@@ -41,6 +53,7 @@ We selected the CIFAR-10 checkpoint by validation accuracy and scored it on all 
 |-- project.ipynb
 |-- README.md
 |-- requirements.txt
+|-- docs/archive/                # Earlier compact-model report
 |-- prepare_seed123_ablations.py
 |-- data/
 |   `-- cifar10_split.npz
@@ -54,7 +67,7 @@ We selected the CIFAR-10 checkpoint by validation accuracy and scored it on all 
     |-- final_evaluation/        # CIFAR-10 test results
     |-- benchmark/               # CPU inference measurements
     |-- figures/                 # Learning curves
-    |-- tensorflow_b0/           # New TensorFlow B0 logs, measurements and predictions
+    |-- tensorflow_b0/           # B0 weights, fused models, logs and predictions
     `-- supplement/              # Logs, manifests and per-image predictions
 ```
 
@@ -73,7 +86,7 @@ Team LION reported **21 tasks and 72 hours** across four weeks. Each member cont
 
 The team reported completing the project over four weeks, from November 23 through December 20, 2026. Each ID represents one reported task.
 
-The [file index](#file-responsibilities) maps the team's task IDs to the scripts in this repository. The team log refers to shared modules under `models/`, `utils/` and `scripts/`. This version keeps the individual scripts in `src/` and the original results notebook. The compact-model archive includes the original CIFAR-10 runs and two-model CPU timing. Its separate weight-decay runs and three-model GPU measurements are unavailable. The new 28-block TensorFlow runs have their own logs and timings.
+The dates below are team-reported work periods. They do not establish when a commit reached GitHub. The [file index](#file-responsibilities) maps the team's task IDs to the scripts in this repository. The team log refers to shared modules under `models/`, `utils/` and `scripts/`. This version keeps the individual scripts in `src/` and the original results notebook. The compact-model archive includes the original CIFAR-10 runs and two-model CPU timing. Its separate weight-decay runs and three-model GPU measurements are unavailable. The new 28-block TensorFlow runs have their own logs, weights and timings. Use the file index below for runnable paths. The paths in the work log describe the team’s earlier organization.
 
 #### W1 · 11/23–11/29 · Data and models · 21 h
 
@@ -146,11 +159,21 @@ The task IDs identify everyone who contributed to the component, including colla
 
 The split, weights, logs and figures are generated artifacts. The public RepVGG model is credited below. The reference adapter and supplemental training scripts are separate from the core TensorFlow code.
 
+### B0 file guide
+
+| File | Purpose |
+| --- | --- |
+| [Package entry point](tf_repvgg/__init__.py) and [model.py](tf_repvgg/model.py) | Construct the stages and branches, fold BN and export a single-path graph. |
+| [data.py](tf_repvgg/data.py) and [train.py](tf_repvgg/train.py) | Prepare CIFAR-10 or local ImageNet folders, train, select a checkpoint and compare predictions. |
+| [test_model.py](tf_repvgg/test_model.py) and [verify.py](tf_repvgg/verify.py) | Test branch layouts and the 1,000-class graph with synthetic inputs. |
+| [check.py](results/tensorflow_b0/check.py) and [checkpoint manifest](results/tensorflow_b0/checkpoints.json) | Audit saved predictions and locate the hashes used by the notebook. |
+| [plot.py](results/tensorflow_b0/plot.py) and [report_figures.py](results/tensorflow_b0/report_figures.py) | Generate the score overview and report figures 5–9. |
+
 ## Archived experiments outside the current report
 
 **Verify archived results** with `python supplement/verify.py` from the root. This requires NumPy only and checks the original supplementary tables against the per-image predictions and matching training epochs. The [supplementary guide](supplement/README.md) lists each training and data preparation script, its inputs and commands for fresh runs. Use the [separate PyTorch dependencies](supplement/requirements.txt) for those runs. No ImageNet download is triggered by the notebook or verifier.
 
-The earlier PyTorch experiments are retained here for provenance. Their scores, seeds and training budgets are separate from the current TensorFlow report. The [original compact-model PDF](final_report.pdf) is retained for historical links in the contribution records. The independent implementation retained B0's 28 blocks. The 32-pixel models use first-layer stride 1. The 224-pixel models retain all five stride-2 stage entries. Every supplementary run started from random initialization.
+The earlier PyTorch experiments are retained here for provenance. Their scores, seeds and training budgets are separate from the current TensorFlow report. The [earlier compact-model report](docs/archive/final_report.pdf) is archived for reference. The independent implementation retained B0's 28 blocks. The 32-pixel models use first-layer stride 1. The 224-pixel models retain all five stride-2 stage entries. Every supplementary run started from random initialization.
 
 | Completed comparison | Plain Top-1 | Full Top-1 | Difference |
 | --- | ---: | ---: | ---: |
@@ -182,7 +205,7 @@ Open [project.ipynb](project.ipynb) from this directory and run all cells with a
 
 ## Setup
 
-Tested environment: Windows, Python 3.13, TensorFlow 2.22.0 CPU. Install `pip install -r requirements.txt`; use `jupyter lab` or another Jupyter frontend to open `project.ipynb`. Execute all commands from this repository's root directory. Some training commands take around an hour each on the original CPU.
+This section covers the earlier eight-block model only. Its recorded environment was Windows, Python 3.13 and TensorFlow 2.22.0 CPU. For B0 and the full notebook use [Start here](#start-here). Install `pip install -r requirements.txt`; keep this environment separate from the B0 one. Execute all commands from this repository's root directory. Some training commands take around an hour each on the original CPU.
 
 **Important:** training, fusion, evaluation and plotting scripts write into `results/` and may overwrite supplied files. Copy this repository first to retain recorded results. Random seeds do not guarantee bit-identical training across machines.
 
@@ -214,7 +237,7 @@ For seed 42, fused and unfused RepVGG agree on all 10,000 test predictions, with
 
 The benchmark JSONs in `results/benchmark/` preserve both default-oneDNN runs and a run with `TF_ENABLE_ONEDNN_OPTS=0`; the default batch-1 latency was unexpectedly high, and its cause is unresolved. Compare original and fused latencies only within the same setting. Throughput is batch size divided by median batch latency, including conversion of outputs to NumPy.
 
-`results/` contains checkpoints, logs, summary JSONs and figures. Model weights are under GitHub's 100 MB individual-file limit. CIFAR-10 is downloaded, not stored in the repository. `project.ipynb` is the main results notebook; executable Python scripts reside in `src/`.
+`results/` contains checkpoints, logs, summary JSONs and figures. Model weights are under GitHub's 100 MB individual-file limit. CIFAR-10 is downloaded, not stored in the repository. `project.ipynb` is the main results notebook; compact scripts are in `src/` and the B0 implementation is in `tf_repvgg/`.
 
 ## References
 

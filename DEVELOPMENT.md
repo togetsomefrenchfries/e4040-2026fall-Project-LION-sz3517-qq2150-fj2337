@@ -1,5 +1,7 @@
 # Team LION development history
 
+This archive describes the early compact CIFAR-10 project. The [team log](README.md#four-week-work-log) records reported work periods. The course branch also incorporates [a separate development history](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/e9ef5dea5b5dbd36da3db4c1cf186ca36fb86ddc) with author dates starting December 2. Author dates, model save times and the date of import into the course repository measure different events. See the [B0 index](results/tensorflow_b0/README.md) for the later TensorFlow models.
+
 The team recalls working intermittently from around November 30 through December 18, 2026. The earliest saved model in this project dates to December 15. The first commit on the original main branch is dated December 16. Later records cover the second set of ablations and the final report.
 
 ## Original Git history

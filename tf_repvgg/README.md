@@ -2,6 +2,10 @@
 
 This AI-assisted implementation follows [Ding et al., Sec. 3 and Tables 2, 3, 6](https://arxiv.org/pdf/2101.03697). It uses TensorFlow and Keras throughout. It imports no upstream model code, weights or other training framework. The earlier eight-block experiment in `src/` remains independently reproducible.
 
+## Load a trained model
+
+See the [checkpoint index and loading example](../results/tensorflow_b0/README.md). For the notebook, install [the B0 CPU environment](requirements.txt) with Python 3.10.
+
 ## Build the paper classifier
 
 Run from the repository root. The lab experiments used TensorFlow 2.18.0 and Keras 3.12.1 on Hygon DCUs with DTK 26.04. The local CPU tests used TensorFlow 2.18.0 with Keras 3.9.0. On a standard CPU, use Python 3.10 in a fresh environment and run `python -m pip install tensorflow==2.18.0 keras==3.9.0 numpy==1.26.4`. DCU training requires the corresponding accelerator build.
@@ -66,4 +70,4 @@ done
 
 For a separately prepared, complete ImageNet-1K tree, use `--images /path/to/imagenet --epochs 120 --batch 256 --variant B0 --out runs/tf/imagenet1k` with the training module. Class names in the two splits must match. This run has not been performed. The input resolution and classifier defaults follow the paper. Training here uses one device per job and Keras SGD with momentum 0.9, initial learning rate 0.1 and decoupled weight decay 0.0001 on kernels. This optimizer detail can differ from coupled SGD regularization. The 120-epoch option targets B0. Larger model recipes with mixup and label smoothing are outside this experiment.
 
-Each output directory contains `config.json`, `training.csv`, `best.weights.h5`, `deploy.keras`, `metrics.json` and `predictions.npz`. In folder mode the weights are from the last epoch. The repository stores lightweight metrics, training logs and predictions. The trained weights and deployment models remain on the lab machine. To load a deployment graph, use `tf.keras.models.load_model("path/to/deploy.keras", compile=False)` on normalized NHWC inputs. Apply softmax only if probabilities are needed.
+Each output directory contains `config.json`, `training.csv`, `best.weights.h5`, `deploy.keras`, `metrics.json` and `predictions.npz`. In folder mode the weights are from the last epoch. The [eight submitted runs](../results/tensorflow_b0/README.md) include the trained layer weights without optimizer slots, the original deployment graphs, metrics, training logs and predictions. The original optimizer checkpoints remain on the lab machine. To load a deployment graph, use `tf.keras.models.load_model("path/to/deploy.keras", compile=False)` on normalized NHWC inputs. Apply softmax only if probabilities are needed.

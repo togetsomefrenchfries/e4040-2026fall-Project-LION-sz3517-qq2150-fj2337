@@ -1,0 +1,8 @@
+# CPU verification, results notebook and plots on Python 3.10
+tensorflow==2.18.0
+keras==3.9.0
+numpy==1.26.4
+h5py==3.13.0
+matplotlib==3.9.4
+jupyterlab>=4.2,<5
+ipykernel>=6.29,<7
