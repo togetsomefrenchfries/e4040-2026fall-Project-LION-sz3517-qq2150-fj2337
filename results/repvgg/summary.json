@@ -1,0 +1,5 @@
+{
+  "training_and_validation_seconds": 4496.44251969998,
+  "best_epoch": 45,
+  "best_validation_accuracy": 0.8952000141143799
+}
