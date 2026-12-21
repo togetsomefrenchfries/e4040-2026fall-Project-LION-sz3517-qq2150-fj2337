@@ -1,6 +1,9 @@
-# Project contributor: Fangzhuo Jin <fj2337@columbia.edu>
+# Date (first repository commit): 2026-12-20T19:18:18-05:00 | JinFangZhuo | d58d3ba
+# Written by (per team responsibility table): Fangzhuo Jin <fj2337@columbia.edu>
 # Contribution: Preparation of the two seed-123 ablation training scripts.
-# Share of total project work: 33.3% (Team LION, report contribution table).
+# Team LION | Project share: 33.3% | Work plan: week 3 of 4.
+# Provenance: existing team Keras code. AI assistance added attribution comments.
+# Individual authorship and originality declarations require the contributor's confirmation.
 
 """Create seed-123 ablation scripts without modifying existing experiments."""
 from pathlib import Path

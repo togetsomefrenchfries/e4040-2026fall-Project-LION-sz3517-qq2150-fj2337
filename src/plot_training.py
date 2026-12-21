@@ -1,6 +1,9 @@
-﻿# Project contributor: Fangzhuo Jin <fj2337@columbia.edu>
+# Date (first repository commit): 2026-12-20T19:18:18-05:00 | JinFangZhuo | b5c40b5
+# Written by (per team responsibility table): Fangzhuo Jin <fj2337@columbia.edu>
 # Contribution: Training and validation accuracy and loss figures.
-# Share of total project work: 33.3% (Team LION, report contribution table).
+# Team LION | Project share: 33.3% | Work plan: week 4 of 4.
+# Provenance: existing team Keras code. AI assistance added attribution comments.
+# Individual authorship and originality declarations require the contributor's confirmation.
 
 import csv
 from pathlib import Path

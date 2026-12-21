@@ -1,6 +1,9 @@
-# Project contributor: Shangyi Zhou <sz3517@columbia.edu>
+# Date (first repository commit): 2026-12-20T19:18:10-05:00 | JinFangZhuo | 8884505
+# Written by (per team responsibility table): Shangyi Zhou <sz3517@columbia.edu>
 # Contribution: Plain CNN training with seed 123 on the fixed split.
-# Share of total project work: 33.3% (Team LION, report contribution table).
+# Team LION | Project share: 33.3% | Work plan: week 2 of 4.
+# Provenance: existing team Keras code. AI assistance added attribution comments.
+# Individual authorship and originality declarations require the contributor's confirmation.
 
 import json
 import math

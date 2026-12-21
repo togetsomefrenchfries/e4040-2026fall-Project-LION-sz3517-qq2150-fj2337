@@ -1,4 +1,10 @@
+sz3517 Shangyi Zhou, qq2150 Qing Qin, fj2337 Fangzhuo Jin<br>
+e4040-2026fall-Project-LION-sz3517-qq2150-fj2337
+
 # RepVGG Structural Reparameterization on CIFAR-10 and ImageNet Subsets
+
+**Team LION · ECBM E4040 · Fall 2026**<br>
+The second line gives the intended Classroom50 project name. The GitHub repository retains its automatically assigned group number 35.
 
 [Project report](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf) · [Results notebook](project.ipynb) · [Supplementary measurements](results/supplement/)
 
@@ -16,6 +22,7 @@ We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch Re
 |-- data/
 |   `-- cifar10_split.npz
 |-- src/                         # Preparation, training, fusion and evaluation
+|-- supplement/                  # Separate PyTorch training and verification tools
 `-- results/
     |-- baseline_*/              # Plain classifier runs
     |-- repvgg*/                 # Multi-branch runs and fused checkpoint
@@ -23,7 +30,7 @@ We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch Re
     |-- final_evaluation/        # CIFAR-10 test results
     |-- benchmark/               # CPU inference measurements
     |-- figures/                 # Learning curves
-    `-- supplement/              # Additional experiment records
+    `-- supplement/              # Logs, manifests and per-image predictions
 ```
 
 ## Team contributions
@@ -35,6 +42,34 @@ Each member contributed one third of the project. The shares below are rounded t
 | Shangyi Zhou (sz3517) | 33.3% | Preprocessing, fixed split and plain CNN training | Introduction, problem formulation, dataset and baseline |
 | Qing Qin (qq2150) | 33.3% | Multi-branch model, reparameterization and fusion | Paper review, related work, architecture and fusion |
 | Fangzhuo Jin (fj2337) | 33.3% | Evaluation, ablations, equivalence tests, CPU timing and visualization | Results, discussion, limitations, conclusion, figures and tables |
+
+### Four-week work plan
+
+The week labels organize the project by task. They are a planning outline. The Git timestamps below document when files actually entered this repository.
+
+| Planned week | Work | Responsibilities from the report |
+| --- | --- | --- |
+| 1 | Paper review, task definition and data preparation | Zhou prepared the split and normalization. Qin covered the paper and model design. Jin covered the evaluation criteria. |
+| 2 | Baseline and multi-branch training | Zhou covered the plain CNN. Qin covered the multi-branch model. Both use the same split. |
+| 3 | Structural conversion and ablations | Qin covered branch folding. Jin covered equivalence tests and branch-removal experiments. |
+| 4 | Evaluation, timing, figures and write-up | Jin covered tests, plots and the results notebook. All members share report responsibilities as listed above. Supplementary comparisons are separately credited below. |
+
+### Recorded submissions
+
+The original project files were imported by **JinFangZhuo (Fangzhuo Jin, fj2337)** on **December 20, 2026**, Eastern time (UTC−05:00). The contributor listed in a file header identifies its assigned work. A contributor can differ from the Git submitter. This repository has no separate original commits by Zhou or Qin from which to establish their submission dates.
+
+| First commit time (ET) | Commit | Files introduced |
+| --- | --- | --- |
+| 19:18:10 | [8884505](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/8884505bcd4961b83aba04e29b009dc5aa293cc2) | Split, preprocessing, baseline scripts and checkpoints |
+| 19:18:16 | [0930e54](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/0930e542fa4f271d0bf6dce5d594125eeaf593b5) | Multi-branch training scripts and checkpoints |
+| 19:18:16 | [2fd94de](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/2fd94de80c5d46e82b9151d7c66d20aea8c1e9f3) | Fusion, equivalence and test evaluation |
+| 19:18:18 | [d58d3ba](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/d58d3ba5698dd39c0f6fd363031e4c6069cbf948) | Ablation preparation, training and evaluation |
+| 19:18:18 | [b5c40b5](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/b5c40b5763c2b1e867e02850fbcb2dc32f306dcb) | CPU benchmarks and learning curves |
+| 19:18:19 | [b20209c](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/b20209ce7122f87f1b62d61a431191d3796e5c08) | Supplementary records |
+| 19:18:19 | [43c88b0](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/43c88b05828832be42dbcbd20da5d3c20f4b6407) | Report, notebook and project README |
+| 19:55:35 | [215f1e9](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/215f1e9b9c77c2c82d846f67a3cf34eec9cc0839) | Supplementary PyTorch scripts, dependencies, archived predictions and offline verifier |
+
+The core file headers record the first commit in this repository and the responsibilities in the report. The attribution comments and documentation used AI assistance. Each contributor must personally verify any declaration about the origin of their code. The supplemental PyTorch scripts are AI-assisted and carry separate provenance notices.
 
 ### File responsibilities
 
@@ -61,9 +96,11 @@ Each member contributed one third of the project. The shares below are rounded t
 | [`project.ipynb`](project.ipynb) | Team LION | Zhou supplied the baseline and data protocol, Qin the model and conversion, and Jin the evaluation and figures |
 | [`E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf`](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf) and [`README.md`](README.md) | Team LION | Report and documentation organized by the contributions above |
 
-The split, weights, logs and figures are generated artifacts. The supplementary PyTorch runs and report revision used AI assistance. The public RepVGG model is credited separately below. Neither the supplemental harness nor upstream source is part of the student Keras scripts.
+The split, weights, logs and figures are generated artifacts. The public RepVGG model is credited below. The reference adapter and supplemental training scripts are separate from the core TensorFlow code.
 
 ## Additional experiments
+
+**Verify archived results** with `python supplement/verify.py` from the root. This requires NumPy only and checks Tables VI–IX against the per-image predictions and matching training epochs. The [supplementary guide](supplement/README.md) lists each training and data preparation script, its inputs and commands for fresh runs. Use the [separate PyTorch dependencies](supplement/requirements.txt) for those runs. No ImageNet download is triggered by the notebook or verifier.
 
 The [report](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf) separates original paper values, completed local evaluations and interrupted training. Pages 6 and 7 cover the supplementary work. The independent implementation retained B0's 28 blocks. The 32-pixel models use first-layer stride 1. The 224-pixel models retain all five stride-2 stage entries. Every supplementary run started from random initialization.
 

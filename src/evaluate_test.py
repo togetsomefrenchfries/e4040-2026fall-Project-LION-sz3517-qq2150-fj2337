@@ -1,6 +1,9 @@
-﻿# Project contributor: Fangzhuo Jin <fj2337@columbia.edu>
+# Date (first repository commit): 2026-12-20T19:18:16-05:00 | JinFangZhuo | 2fd94de
+# Written by (per team responsibility table): Fangzhuo Jin <fj2337@columbia.edu>
 # Contribution: Seed-42 test evaluation of the plain, multi-branch and fused classifiers.
-# Share of total project work: 33.3% (Team LION, report contribution table).
+# Team LION | Project share: 33.3% | Work plan: week 4 of 4.
+# Provenance: existing team Keras code. AI assistance added attribution comments.
+# Individual authorship and originality declarations require the contributor's confirmation.
 
 import json
 from pathlib import Path
