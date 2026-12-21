@@ -1,0 +1,16 @@
+{
+  "seed": 123,
+  "dataset": "CIFAR-10 official test set",
+  "number_of_images": 10000,
+  "models": {
+    "baseline_seed123": {
+      "correct": 8963,
+      "test_accuracy": 0.8963
+    },
+    "repvgg_seed123": {
+      "correct": 8836,
+      "test_accuracy": 0.8836
+    }
+  },
+  "repvgg_minus_baseline_percentage_points": -1.2699999999999934
+}

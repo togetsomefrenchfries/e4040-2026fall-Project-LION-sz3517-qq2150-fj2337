@@ -1,0 +1,10 @@
+{
+  "dataset": "validation",
+  "number_of_images": 5000,
+  "max_absolute_logit_error": 2.09808349609375e-05,
+  "max_absolute_probability_error": 4.112720489501953e-06,
+  "matching_predictions": 5000,
+  "prediction_agreement": 1.0,
+  "original_accuracy": 0.8952,
+  "fused_accuracy": 0.8952
+}
