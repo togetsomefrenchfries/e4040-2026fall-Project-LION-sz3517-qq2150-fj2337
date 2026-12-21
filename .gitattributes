@@ -1,0 +1,3 @@
+/results/supplement/selection.json text eol=lf
+*.npz binary
+*.keras binary

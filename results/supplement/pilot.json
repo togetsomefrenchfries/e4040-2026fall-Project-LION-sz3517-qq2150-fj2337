@@ -1,0 +1,71 @@
+{
+  "config": {
+    "arch": "B0",
+    "variant": "full",
+    "seed": 42,
+    "epochs": 120,
+    "data": "/work/imagenet",
+    "sizes": [
+      320292,
+      50000
+    ],
+    "world": 8,
+    "global_batch": 256,
+    "microbatch": 32,
+    "workers": 4,
+    "lr": 0.1,
+    "momentum": 0.9,
+    "decay": 0.0001,
+    "precision": "fp32",
+    "torch": "2.10.0",
+    "accelerator": "BW",
+    "code": {
+      "network.py": "a202c4f9776ab0717c616ddf8093a038a71b5850e5208a8416ccfddbabe014e0",
+      "train.py": "f5a0d5c5deb848cb341e7e83b2addccf2e932ac49c5c4dbdf36a910d98a15cba",
+      "paper_run.py": "e8028d0d92eac526a39fed59fcc348339e398e3e588f13a1201b161d0ff89084"
+    },
+    "subset": {
+      "revision": "58c00d716858f814f5b92241551d612ae292ca9c",
+      "classes": 1000,
+      "train": 320292,
+      "train_sha256": "3068f86a0ea233812934e035923cfc5ec0ef965e98161911da679d00f11cf70e",
+      "train_shards": 256,
+      "train_min": 172,
+      "train_max": 372,
+      "val": 50000,
+      "val_sha256": "42170a935211c4df69ea8d1d189bd7d9b8c83ba56484c69a99c7088cf665bfb8",
+      "val_shards": 64,
+      "val_min": 50,
+      "val_max": 50
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 6.298633994668366,
+      "train_top1": 0.015498164198116742,
+      "train_samples": 320296,
+      "val": {
+        "count": 50000,
+        "top1": 0.03468,
+        "top5": 0.11904
+      },
+      "seconds": 94.40770866256207,
+      "last_lr": 0.09998289360649673
+    },
+    {
+      "epoch": 2,
+      "loss": 5.370166446474414,
+      "train_top1": 0.05985401004071234,
+      "train_samples": 320296,
+      "val": {
+        "count": 50000,
+        "top1": 0.0984,
+        "top5": 0.24926
+      },
+      "seconds": 90.10688757989556,
+      "last_lr": 0.09993153144534801
+    }
+  ],
+  "final": null
+}
