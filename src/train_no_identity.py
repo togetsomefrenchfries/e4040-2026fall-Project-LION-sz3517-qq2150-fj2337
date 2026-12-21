@@ -228,4 +228,3 @@ print(f"Best epoch: {best_epoch}")
 print(f"Best validation accuracy: {best_val_accuracy:.4f}")
 print("Best model:", output_dir / "best_model.keras")
 print("Training log:", output_dir / "training_log.csv")
-
