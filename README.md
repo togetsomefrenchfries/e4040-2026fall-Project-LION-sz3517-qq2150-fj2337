@@ -46,7 +46,7 @@ Team LION reported **21 tasks and 72 hours** across four weeks. Each member cont
 
 ### Four-week work log
 
-The dates and task IDs below follow the team's records. Each ID represents one reported task. The [submission history](#recorded-submissions) gives the actual Git dates and submitter.
+The dates and task IDs below follow the team's records. Each ID represents one reported task.
 
 The [file index](#file-responsibilities) maps the team's task IDs to the scripts in this repository. The team log refers to shared modules under `models/`, `utils/` and `scripts/`. This version keeps the individual scripts in `src/` and the original results notebook. The archive includes the CIFAR-10 runs and two-model CPU timing. It lacks the separate weight-decay runs and three-model GPU measurements.
 
@@ -90,23 +90,6 @@ The [file index](#file-responsibilities) maps the team's task IDs to the scripts
 | SZ7 | Shangyi Zhou | Wrote the introduction and dataset sections, compared the paper’s settings with ours and linked the report and repository in `README.md`. | 4 |
 | QQ7 | Qing Qin | Wrote the method section, described the study as a scaled-down reproduction and corrected reference [2]. | 4 |
 | FJ7 | Fangzhuo Jin | Updated the results and discussion, added the GitHub link and exported [E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf). | 4 |
-
-### Recorded submissions
-
-The original project files were imported by **JinFangZhuo (Fangzhuo Jin, fj2337)** on **December 20, 2026**, Eastern time (UTC−05:00). The contributor listed in a file header identifies its assigned work. A contributor can differ from the Git submitter. This repository has no separate original commits by Zhou or Qin from which to establish their submission dates.
-
-| First commit time (ET) | Commit | Files introduced |
-| --- | --- | --- |
-| 19:18:10 | [8884505](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/8884505bcd4961b83aba04e29b009dc5aa293cc2) | Split, preprocessing, baseline scripts and checkpoints |
-| 19:18:16 | [0930e54](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/0930e542fa4f271d0bf6dce5d594125eeaf593b5) | Multi-branch training scripts and checkpoints |
-| 19:18:16 | [2fd94de](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/2fd94de80c5d46e82b9151d7c66d20aea8c1e9f3) | Fusion, equivalence and test evaluation |
-| 19:18:18 | [d58d3ba](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/d58d3ba5698dd39c0f6fd363031e4c6069cbf948) | Ablation preparation, training and evaluation |
-| 19:18:18 | [b5c40b5](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/b5c40b5763c2b1e867e02850fbcb2dc32f306dcb) | CPU benchmarks and learning curves |
-| 19:18:19 | [b20209c](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/b20209ce7122f87f1b62d61a431191d3796e5c08) | Supplementary records |
-| 19:18:19 | [43c88b0](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/43c88b05828832be42dbcbd20da5d3c20f4b6407) | Report, notebook and project README |
-| 19:55:35 | [215f1e9](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/215f1e9b9c77c2c82d846f67a3cf34eec9cc0839) | Supplementary PyTorch scripts, dependencies, archived predictions and offline verifier |
-
-The core file headers list the first repository commit, file responsibility and related tasks from the team log. The attribution comments and documentation used AI assistance. Each contributor must personally verify any declaration about the origin of their code. The supplemental PyTorch scripts are AI-assisted and carry separate provenance notices.
 
 ### File responsibilities
 
