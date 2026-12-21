@@ -10,6 +10,8 @@ The second line gives the intended Classroom50 project name. The original Classr
 
 ## Start here
 
+**[Download all 25 model files from Columbia LionDrive](https://drive.google.com/drive/folders/1zoqZJPEhqdkBIbSOzCiZDlJACsi2hNqn)** · 8 B0 training weight files, 8 fused B0 classifiers and 9 compact checkpoints. On Drive, double underscores separate the folders under `results/`. For example, `tensorflow_b0__cifar10__full__best.weights.h5` corresponds to `results/tensorflow_b0/cifar10/full/best.weights.h5`.
+
 The main reproduction is the 28-block TensorFlow RepVGG-B0. The [report](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf#page=6) and [notebook](project.ipynb) compare four branch configurations on two datasets. All eight sets of [weights and fused classifiers](results/tensorflow_b0/README.md) are in this private repository. No external model download or retraining is needed.
 
 1. From the repository root, use a fresh Python 3.10 environment and run `python -m pip install -r tf_repvgg/requirements.txt`. This environment covers B0 and the results notebook. The earlier compact training scripts have a separate [setup](#setup).
