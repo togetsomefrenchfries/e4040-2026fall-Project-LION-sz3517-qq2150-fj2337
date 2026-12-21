@@ -4,9 +4,9 @@ e4040-2026fall-Project-LION-sz3517-qq2150-fj2337
 # RepVGG Structural Reparameterization on CIFAR-10 and ImageNet Subsets
 
 **Team LION · ECBM E4040 · Fall 2026**<br>
-The second line gives the intended Classroom50 project name. The GitHub repository retains its automatically assigned group number 35.
+The second line gives the intended Classroom50 project name. The original Classroom repository was assigned group number 35.
 
-[GitHub repository](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35) · [Project report](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf) · [Results notebook](project.ipynb) · [Supplementary measurements](results/supplement/)
+[Project repository](https://github.com/togetsomefrenchfries/test) · [Project report](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf) · [Results notebook](project.ipynb) · [TensorFlow B0 measurements](results/tensorflow_b0/)
 
 We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch RepVGG-style network. Both have two blocks in each of four stages (32, 64, 128, 256 channels). Training uses 45,000 CIFAR-10 samples, a stratified 5,000-image validation split and the official 10,000-image test set. Splits and normalization statistics are stored in `data/cifar10_split.npz`. Source data are downloaded by `tensorflow.keras.datasets.cifar10` from https://www.cs.toronto.edu/~kriz/cifar.html (Keras download mirror).
 
@@ -16,7 +16,7 @@ We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch Re
 
 The new TensorFlow/Keras package implements the complete **28-block RepVGG-B0**. Stage depths are 1, 4, 6, 16 and 1. The default model has 224 × 224 inputs and 1,000 outputs. Its deployment graph contains 28 biased 3 × 3 convolutions, no batch normalization or branch additions, and 14,339,048 parameters including the classifier. The package also provides A0–A2, B1–B3 and grouped variants. It requires no PyTorch code or weights.
 
-Run `python -m tf_repvgg.verify` from the repository root to test full-size forward propagation, gradients, conversion and Keras serialization with synthetic inputs. Run `python results/tensorflow_b0/check.py` to verify the separate real-data experiments offline. The new implementation and experiment tools were written with AI assistance after the course report. The PDF's existing Tables VI–IX describe the earlier PyTorch experiments.
+Run `python -m tf_repvgg.verify` from the repository root to test full-size forward propagation, gradients, conversion and Keras serialization with synthetic inputs. Run `python results/tensorflow_b0/check.py` to verify the separate real-data experiments offline. Pages 6–8 of the current report cover all eight TensorFlow B0 runs, the paired error analysis and deployment checks. We used AI assistance for the B0 implementation and analysis.
 
 ### TensorFlow B0 results on the lab accelerator
 
@@ -30,6 +30,8 @@ Each row uses one training seed (42). The four configurations share the same tra
 We selected the CIFAR-10 checkpoint by validation accuracy and scored it on all 10,000 test images. On the 100-class subset we used the final checkpoint at step 1,000 and excluded four duplicate or overlapping validation images, leaving 4,996. Across all eight runs, fusion preserved 59,984 of 59,984 predicted labels. One seed and shorter schedules limit comparisons with the paper’s ImageNet-1K benchmark.
 
 [Training curves and held-out results](results/tensorflow_b0/accuracy.png) · [Runtime and file checksums](results/tensorflow_b0/environment.json) · [Regenerate the plot](results/tensorflow_b0/plot.py)
+
+**Rebuild the report figures.** Install Matplotlib and NumPy, then run `python results/tensorflow_b0/report_figures.py --out runs/tf/figures` from the repository root. The [analysis script](results/tensorflow_b0/report_figures.py) validates the saved predictions, regenerates Figures 5–9 as vector PDFs and prints the paired counts for Table VIII. The identity-only variant led full B0 in 9 of 10 CIFAR-10 classes and 66 of 100 ImageNet subset classes. Each comparison uses the same held-out images for both models.
 
 ## Repository layout
 
@@ -71,7 +73,7 @@ Team LION reported **21 tasks and 72 hours** across four weeks. Each member cont
 
 The team reported completing the project over four weeks, from November 23 through December 20, 2026. Each ID represents one reported task.
 
-The [file index](#file-responsibilities) maps the team's task IDs to the scripts in this repository. The team log refers to shared modules under `models/`, `utils/` and `scripts/`. This version keeps the individual scripts in `src/` and the original results notebook. The archive includes the CIFAR-10 runs and two-model CPU timing. It lacks the separate weight-decay runs and three-model GPU measurements.
+The [file index](#file-responsibilities) maps the team's task IDs to the scripts in this repository. The team log refers to shared modules under `models/`, `utils/` and `scripts/`. This version keeps the individual scripts in `src/` and the original results notebook. The compact-model archive includes the original CIFAR-10 runs and two-model CPU timing. Its separate weight-decay runs and three-model GPU measurements are unavailable. The new 28-block TensorFlow runs have their own logs and timings.
 
 #### W1 · 11/23–11/29 · Data and models · 21 h
 
@@ -144,11 +146,11 @@ The task IDs identify everyone who contributed to the component, including colla
 
 The split, weights, logs and figures are generated artifacts. The public RepVGG model is credited below. The reference adapter and supplemental training scripts are separate from the core TensorFlow code.
 
-## Additional experiments
+## Archived experiments outside the current report
 
-**Verify archived results** with `python supplement/verify.py` from the root. This requires NumPy only and checks Tables VI–IX against the per-image predictions and matching training epochs. The [supplementary guide](supplement/README.md) lists each training and data preparation script, its inputs and commands for fresh runs. Use the [separate PyTorch dependencies](supplement/requirements.txt) for those runs. No ImageNet download is triggered by the notebook or verifier.
+**Verify archived results** with `python supplement/verify.py` from the root. This requires NumPy only and checks the original supplementary tables against the per-image predictions and matching training epochs. The [supplementary guide](supplement/README.md) lists each training and data preparation script, its inputs and commands for fresh runs. Use the [separate PyTorch dependencies](supplement/requirements.txt) for those runs. No ImageNet download is triggered by the notebook or verifier.
 
-The [report](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf) separates original paper values, completed local evaluations and interrupted training. Pages 6 and 7 cover the supplementary work. The independent implementation retained B0's 28 blocks. The 32-pixel models use first-layer stride 1. The 224-pixel models retain all five stride-2 stage entries. Every supplementary run started from random initialization.
+The earlier PyTorch experiments are retained here for provenance. Their scores, seeds and training budgets are separate from the current TensorFlow report. The [original compact-model PDF](final_report.pdf) is retained for historical links in the contribution records. The independent implementation retained B0's 28 blocks. The 32-pixel models use first-layer stride 1. The 224-pixel models retain all five stride-2 stage entries. Every supplementary run started from random initialization.
 
 | Completed comparison | Plain Top-1 | Full Top-1 | Difference |
 | --- | ---: | ---: | ---: |
@@ -162,7 +164,7 @@ The authors' [MIT-licensed RepVGG code at eae7c520](https://github.com/DingXiaoH
 
 For each seed, use the two 50-update windows ending at steps 850 and 900 in the [independent](results/supplement/imagenet100_history.json) and [interrupted](results/supplement/stopped.json) histories to calculate the epoch-9 training mean. Tiny ImageNet uses the entry at step 2,346. Average the two seeds within each implementation. [Initialization checks](results/supplement/preflight.json) and [weight-transfer results](results/supplement/transfers.json) test equivalence separately. Transferring two independent checkpoints to the authors' model yielded identical predictions in 128 of 128 comparisons on the same 64 images.
 
-The notebook summarizes these archived measurements without retraining. The installation and reproduction commands below cover the original TensorFlow experiments.
+The earlier results can be verified without retraining. The installation and reproduction commands below cover the original TensorFlow experiments.
 
 ## Review the results
 
