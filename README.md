@@ -6,7 +6,7 @@ e4040-2026fall-Project-LION-sz3517-qq2150-fj2337
 **Team LION · ECBM E4040 · Fall 2026**<br>
 The second line gives the intended Classroom50 project name. The GitHub repository retains its automatically assigned group number 35.
 
-[GitHub repository](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35) · [Project report](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf) · [Results notebook](project.ipynb) · [Supplementary measurements](results/supplement/)
+[GitHub repository](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35) · [Project report](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf) · [Results notebook](project.ipynb) · [Supplementary measurements](results/supplement/)
 
 We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch RepVGG-style network. Both have two blocks in each of four stages (32, 64, 128, 256 channels). Training uses 45,000 CIFAR-10 samples, a stratified 5,000-image validation split and the official 10,000-image test set. Splits and normalization statistics are stored in `data/cifar10_split.npz`. Source data are downloaded by `tensorflow.keras.datasets.cifar10` from https://www.cs.toronto.edu/~kriz/cifar.html (Keras download mirror).
 
@@ -14,7 +14,7 @@ We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch Re
 
 ```text
 .
-|-- E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf
+|-- E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf
 |-- project.ipynb
 |-- README.md
 |-- requirements.txt
@@ -89,7 +89,7 @@ The [file index](#file-responsibilities) maps the team's task IDs to the scripts
 | --- | --- | --- | ---: |
 | SZ7 | Shangyi Zhou | Wrote the introduction and dataset sections, compared the paper’s settings with ours and linked the report and repository in `README.md`. | 4 |
 | QQ7 | Qing Qin | Wrote the method section, described the study as a scaled-down reproduction and corrected reference [2]. | 4 |
-| FJ7 | Fangzhuo Jin | Updated the results and discussion, added the GitHub link and exported [E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf). | 4 |
+| FJ7 | Fangzhuo Jin | Updated the results and discussion, added the GitHub link and exported [E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf). | 4 |
 
 ### File responsibilities
 
@@ -116,7 +116,7 @@ The task IDs identify everyone who contributed to the component, including colla
 | [`src/benchmark_repvgg.py`](src/benchmark_repvgg.py) | Fangzhuo Jin | FJ2, FJ3 | CPU inference latency and throughput measurement |
 | [`src/plot_training.py`](src/plot_training.py) | Fangzhuo Jin | FJ5 | Training and validation accuracy and loss figures |
 | [`project.ipynb`](project.ipynb) | Qing Qin and Fangzhuo Jin | QQ6, FJ6 | Zhou supplied the baseline and data protocol, Qin the model and conversion, and Jin the evaluation and figures |
-| [`E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf`](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf) and [`README.md`](README.md) | Team LION | SZ6, SZ7, QQ7, FJ7 | Zhou documented the project and dataset, Qin described the method and Jin covered results and discussion. |
+| [`E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf`](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf) and [`README.md`](README.md) | Team LION | SZ6, SZ7, QQ7, FJ7 | Zhou documented the project and dataset, Qin described the method and Jin covered results and discussion. |
 | [`requirements.txt`](requirements.txt) and [`.gitignore`](.gitignore) | Fangzhuo Jin | FJ6 | Dependencies and local file exclusions |
 
 The split, weights, logs and figures are generated artifacts. The public RepVGG model is credited below. The reference adapter and supplemental training scripts are separate from the core TensorFlow code.
@@ -125,7 +125,7 @@ The split, weights, logs and figures are generated artifacts. The public RepVGG 
 
 **Verify archived results** with `python supplement/verify.py` from the root. This requires NumPy only and checks Tables VI–IX against the per-image predictions and matching training epochs. The [supplementary guide](supplement/README.md) lists each training and data preparation script, its inputs and commands for fresh runs. Use the [separate PyTorch dependencies](supplement/requirements.txt) for those runs. No ImageNet download is triggered by the notebook or verifier.
 
-The [report](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf) separates original paper values, completed local evaluations and interrupted training. Pages 6 and 7 cover the supplementary work. The independent implementation retained B0's 28 blocks. The 32-pixel models use first-layer stride 1. The 224-pixel models retain all five stride-2 stage entries. Every supplementary run started from random initialization.
+The [report](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf) separates original paper values, completed local evaluations and interrupted training. Pages 6 and 7 cover the supplementary work. The independent implementation retained B0's 28 blocks. The 32-pixel models use first-layer stride 1. The 224-pixel models retain all five stride-2 stage entries. Every supplementary run started from random initialization.
 
 | Completed comparison | Plain Top-1 | Full Top-1 | Difference |
 | --- | ---: | ---: | ---: |
