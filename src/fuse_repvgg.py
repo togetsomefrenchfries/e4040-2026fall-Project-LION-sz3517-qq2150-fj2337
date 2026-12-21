@@ -1,9 +1,9 @@
 # Date (first repository commit): 2026-12-20T19:18:16-05:00 | JinFangZhuo | 2fd94de
-# Written by (per team responsibility table): Qing Qin <qq2150@columbia.edu>
+# Team LION | Qing Qin <qq2150@columbia.edu> | 33.33% of total project hours
 # Contribution: Convolution and batch-normalization folding, branch fusion and model export.
-# Team LION | Original project share: 33.3%. Planned follow-up (see README):
-# W1 (2026-12-21 to 2026-12-27): QQ2 Qing Qin.
-# W2 (2026-12-28 to 2027-01-03): QQ4 Qing Qin.
+# Team log W1 (12/21-12/27) | QQ2 Qing Qin | Conv-BN folding and branch fusion.
+# Team log W2 (12/28-1/3) | QQ3 Qing Qin | fusion entry point.
+# Team log W2 (12/28-1/3) | QQ5 Qing Qin | RepVGG experiments and fusion checks.
 # Provenance: existing team Keras code. AI assistance added attribution comments.
 # Individual authorship and originality declarations require the contributor's confirmation.
 

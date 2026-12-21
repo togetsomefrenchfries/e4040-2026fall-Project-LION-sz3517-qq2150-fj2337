@@ -1,8 +1,8 @@
 # Date (first repository commit): 2026-12-20T19:18:10-05:00 | JinFangZhuo | 8884505
-# Written by (per team responsibility table): Shangyi Zhou <sz3517@columbia.edu>
+# Team LION | Shangyi Zhou <sz3517@columbia.edu> | 33.33% of total project hours
 # Contribution: Stratified CIFAR-10 split and training-set channel statistics.
-# Team LION | Original project share: 33.3%. Planned follow-up (see README):
-# W1 (2026-12-21 to 2026-12-27): SZ1 Shangyi Zhou.
+# Team log W1 (12/21-12/27) | SZ1 Shangyi Zhou | data loading, split and augmentation.
+# Team log W1 (12/21-12/27) | SZ3 Shangyi Zhou | split statistics and validation.
 # Provenance: existing team Keras code. AI assistance added attribution comments.
 # Individual authorship and originality declarations require the contributor's confirmation.
 

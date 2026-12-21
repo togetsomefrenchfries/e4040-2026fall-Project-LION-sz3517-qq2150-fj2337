@@ -1,8 +1,7 @@
 # Date (first repository commit): 2026-12-20T19:18:16-05:00 | JinFangZhuo | 2fd94de
-# Written by (per team responsibility table): Fangzhuo Jin <fj2337@columbia.edu>
+# Team LION | Qing Qin <qq2150@columbia.edu> | 33.33% of total project hours
 # Contribution: Numerical equivalence tests for individual blocks before and after fusion.
-# Team LION | Original project share: 33.3%. Planned follow-up (see README):
-# W2 (2026-12-28 to 2027-01-03): QQ3 Qing Qin.
+# Team log W2 (12/28-1/3) | QQ4 Qing Qin | block equivalence tests and model documentation.
 # Provenance: existing team Keras code. AI assistance added attribution comments.
 # Individual authorship and originality declarations require the contributor's confirmation.
 

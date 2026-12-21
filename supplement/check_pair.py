@@ -1,4 +1,4 @@
-# Team LION | Supplementary experiments | Archived before the four-week plan.
+# Team LION | Supplementary experiments | Separate from the core team work log.
 # Date added: 2026-12-20 (ET) | Repository submitter: JinFangZhuo (fj2337).
 # Written with OpenAI Codex assistance. Separate from the core student Keras project.
 # Purpose: Initialization, gradient and numerical equivalence checks.

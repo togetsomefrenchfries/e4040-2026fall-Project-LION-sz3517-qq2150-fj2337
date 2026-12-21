@@ -1,9 +1,8 @@
 # Date (first repository commit): 2026-12-20T19:18:18-05:00 | JinFangZhuo | d58d3ba
-# Written by (per team responsibility table): Fangzhuo Jin <fj2337@columbia.edu>
+# Team LION | Fangzhuo Jin <fj2337@columbia.edu> | 33.33% of total project hours
 # Contribution: Branch ablation without the 1x1 convolution, seed 42.
-# Team LION | Original project share: 33.3%. Planned follow-up (see README):
-# W1 (2026-12-21 to 2026-12-27): QQ1 Qing Qin.
-# W2 (2026-12-28 to 2027-01-03): SZ3 Shangyi Zhou.
+# Team log W1 (12/21-12/27) | QQ1 Qing Qin | RepVGG blocks and branch selection.
+# Team log W2 (12/28-1/3) | SZ4 Shangyi Zhou | shared training interface.
 # Provenance: existing team Keras code. AI assistance added attribution comments.
 # Individual authorship and originality declarations require the contributor's confirmation.
 

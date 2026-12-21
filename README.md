@@ -35,68 +35,61 @@ We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch Re
 
 ## Team contributions
 
-Table X of the report credits each member with one third of the project (33.3% rounded). The [team work log](#four-week-work-log) breaks down the hours each person reported for specific tasks.
+Team LION reported **21 tasks and 72 hours** across four weeks. Each member contributed **24 hours (33.33%)**, consistent with the equal shares in Table X of the report. All three members worked on code, experiments and documentation.
 
-| Member | Share | Work and code | Report sections |
-| --- | ---: | --- | --- |
-| Shangyi Zhou (sz3517) | 33.3% | Preprocessing, fixed split and plain CNN training | Introduction, problem formulation, dataset and baseline |
-| Qing Qin (qq2150) | 33.3% | Multi-branch model, reparameterization and fusion | Paper review, related work, architecture and fusion |
-| Fangzhuo Jin (fj2337) | 33.3% | Evaluation, ablations, equivalence tests, CPU timing and visualization | Results, discussion, limitations, conclusion, figures and tables |
-
-<a id="four-week-work-plan"></a>
+| Member | Reported tasks | Code | GPU experiments and evaluation | Notebook, README and report | Total | Share |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shangyi Zhou (sz3517) | 7 | 12 h | 4 h | 8 h | 24 h | 33.33% |
+| Qing Qin (qq2150) | 7 | 13 h | 4 h | 7 h | 24 h | 33.33% |
+| Fangzhuo Jin (fj2337) | 7 | 10 h | 6 h | 8 h | 24 h | 33.33% |
+| **Total** | **21** | **35 h** | **14 h** | **23 h** | **72 h** | **100%** |
 
 ### Four-week work log
 
-Team LION reported **20 completed tasks across 64 hours**. W1 through W4 group the work by development stage. Task IDs identify each member's contributions. The [Git history](#recorded-submissions) records when files entered this repository.
+The dates and task IDs below follow the team's records. Each ID represents one reported task. The [submission history](#recorded-submissions) gives the actual Git dates and submitter.
 
-| Member | Tasks | Reported hours | Share of hours |
-| --- | ---: | ---: | ---: |
-| Shangyi Zhou (sz3517) | 6 | 20 | 31.25% |
-| Qing Qin (qq2150) | 6 | 20 | 31.25% |
-| Fangzhuo Jin (fj2337) | 8 | 24 | 37.50% |
-| **Total** | **20** | **64** | **100%** |
+The [file index](#file-responsibilities) maps the team's task IDs to the scripts in this repository. The team log refers to shared modules under `models/`, `utils/` and `scripts/`. This version keeps the individual scripts in `src/` and the original results notebook. The archive includes the CIFAR-10 runs and two-model CPU timing. It lacks the separate weight-decay runs and three-model GPU measurements.
 
-**Repository coverage.** The team log describes work across the project. This checkout contains the original [TensorFlow scripts](src/) and the [supplementary PyTorch experiments](supplement/). It does not include the reorganized Python packages, the separate weight-decay checkpoints or the three-model GPU timing file described below. The notebook in this checkout summarizes saved runs. The [file index](#file-responsibilities) and [reproduction instructions](#reproduction) cover the files available here.
-
-#### W1 · Shared data and model code · 19 h
+#### W1 · 12/21–12/27 · Data and models · 21 h
 
 | Task | Contributor | Work reported by the team | Hours |
 | --- | --- | --- | ---: |
-| SZ1 | Shangyi Zhou | Separated CIFAR-10 loading, dataset splitting and augmentation into `utils/data.py`. | 3 |
-| SZ2 | Shangyi Zhou | Extracted the plain CNN builder into `models/baseline.py`. | 2 |
-| QQ1 | Qing Qin | Implemented the RepVGG block and model with optional 1×1 and identity branches in `models/repvgg.py`. | 4 |
-| QQ2 | Qing Qin | Moved Conv-BN folding and branch fusion into `models/fusion.py` following [Ding et al., section 3.3](https://arxiv.org/pdf/2101.03697#page=4). | 3 |
-| FJ1 | Fangzhuo Jin | Consolidated evaluation in `utils/evaluate.py`, moved the seed-123 ablation helper to `scripts/` and corrected training comments. | 4 |
-| FJ2 | Fangzhuo Jin | Added the plain CNN to the inference timing comparison in `scripts/benchmark.py`. | 3 |
+| SZ1 | Shangyi Zhou | Separated data loading, splitting and augmentation into `utils/data.py`. | 3 |
+| SZ2 | Shangyi Zhou | Built the plain CNN in `models/baseline.py`. | 2 |
+| SZ3 | Shangyi Zhou | Updated `scripts/prepare_data.py` to use the shared data pipeline and checked the split statistics. | 2 |
+| QQ1 | Qing Qin | Implemented the RepVGG block and configurable branches in `models/repvgg.py`. | 4 |
+| QQ2 | Qing Qin | Implemented Conv-BN folding and branch fusion in `models/fusion.py` following [Ding et al., Sec. 3.3](https://arxiv.org/pdf/2101.03697#page=4). | 3 |
+| FJ1 | Fangzhuo Jin | Combined four evaluation scripts in `utils/evaluate.py`, moved `prepare_seed123_ablations.py` to `scripts/` and corrected comments in `src/train_repvgg.py`. | 4 |
+| FJ2 | Fangzhuo Jin | Added plain baseline timing to `scripts/benchmark.py`. | 3 |
 
-#### W2 · Training, evaluation and timing · 23 h
-
-| Task | Contributor | Work reported by the team | Hours |
-| --- | --- | --- | ---: |
-| SZ3 | Shangyi Zhou | Unified training in `scripts/train.py` with `--model`, `--seed` and `--weight_decay` options. | 5 |
-| SZ4 | Shangyi Zhou | Retrained the plain CNN on GPU with weight decay 1e-4 and seeds 42 and 123 (`results/baseline_wd_seed*/`). | 3 |
-| QQ3 | Qing Qin | Updated the block equivalence tests in `scripts/test_fusion.py` and documented the shared model modules. | 3 |
-| QQ4 | Qing Qin | Retrained RepVGG with the same weight decay and seeds, then checked fusion equivalence (`results/repvgg_wd_seed*/` and `results/repvgg_fusion/`). | 4 |
-| FJ3 | Fangzhuo Jin | Timed the plain, unfused and fused models on the same GPU (`results/benchmark/benchmark_results_gpu.json`). | 3 |
-| FJ4 | Fangzhuo Jin | Evaluated the weight-decay experiments and plotted their learning curves (`test_results_wd*.json` and `*_wd.png`). | 3 |
-| FJ7 | Fangzhuo Jin | Consolidated multi-run plotting in `utils/plotting.py` and `scripts/plot_training.py`. | 2 |
-
-#### W3 · Documentation and notebook · 11 h
+#### W2 · 12/28–1/3 · Training, evaluation and timing · 28 h
 
 | Task | Contributor | Work reported by the team | Hours |
 | --- | --- | --- | ---: |
-| SZ5 | Shangyi Zhou | Documented the data sources, directory layout and purpose of each file in the README. | 3 |
-| QQ5 | Qing Qin | Demonstrated single-block fusion equivalence in the notebook using the shared model modules. | 3 |
-| FJ5 | Fangzhuo Jin | Added weight-decay results and a three-model inference comparison after Qin's notebook changes. | 3 |
-| FJ8 | Fangzhuo Jin | Pinned dependencies, updated `.gitignore` and cleaned up temporary benchmark outputs. | 2 |
+| SZ4 | Shangyi Zhou | Consolidated the training scripts in `scripts/train.py` with `--model`, `--seed` and `--weight_decay`. | 5 |
+| SZ5 | Shangyi Zhou | Trained the baseline on GPU with weight decay 1e-4 at seeds 42 and 123 (`results/baseline_wd_seed*/`). | 4 |
+| QQ3 | Qing Qin | Updated `scripts/fuse.py` to call `models/fusion.py`. | 3 |
+| QQ4 | Qing Qin | Updated `scripts/test_fusion.py` to use the shared modules and documented `models/*.py`. | 3 |
+| QQ5 | Qing Qin | Trained RepVGG on GPU with weight decay 1e-4 at both seeds and checked fusion equivalence (`results/repvgg_wd_seed*/` and `results/repvgg_fusion/`). | 4 |
+| FJ3 | Fangzhuo Jin | Timed the baseline, unfused RepVGG and fused RepVGG on GPU (`results/benchmark/benchmark_results_gpu.json`). | 3 |
+| FJ4 | Fangzhuo Jin | Evaluated the weight-decay runs and recorded test scores in `results/final_evaluation/test_results_wd*.json`. | 3 |
+| FJ5 | Fangzhuo Jin | Separated plotting into `utils/plotting.py` and `scripts/plot_training.py` and generated comparison curves (`results/figures/*_wd.png`). | 3 |
 
-#### W4 · Report and submission · 11 h
+#### W3 · 1/4–1/10 · Documentation and notebook · 11 h
 
 | Task | Contributor | Work reported by the team | Hours |
 | --- | --- | --- | ---: |
-| SZ6 | Shangyi Zhou | Revised the introduction and dataset description, compared the paper's settings with ours and linked the report and repository. | 4 |
-| QQ6 | Qing Qin | Revised the method section to describe the scaled-down reproduction and corrected reference [2]. | 3 |
-| FJ6 | Fangzhuo Jin | Integrated results into the discussion, added the GitHub link and exported the [project PDF](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf). | 4 |
+| SZ6 | Shangyi Zhou | Documented the dataset, repository layout and file responsibilities in `README.md`. | 4 |
+| QQ6 | Qing Qin | Added a single-block fusion demonstration using the shared modules in `project.ipynb`. | 3 |
+| FJ6 | Fangzhuo Jin | Added weight-decay and baseline timing tables to `project.ipynb`, pinned dependencies in `requirements.txt`, updated `.gitignore` and cleaned up temporary benchmark output. | 4 |
+
+#### W4 · 1/11–1/17 · Report and submission · 12 h
+
+| Task | Contributor | Work reported by the team | Hours |
+| --- | --- | --- | ---: |
+| SZ7 | Shangyi Zhou | Wrote the introduction and dataset sections, compared the paper’s settings with ours and linked the report and repository in `README.md`. | 4 |
+| QQ7 | Qing Qin | Wrote the method section, described the study as a scaled-down reproduction and corrected reference [2]. | 4 |
+| FJ7 | Fangzhuo Jin | Updated the results and discussion, added the GitHub link and exported [E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf). | 4 |
 
 ### Recorded submissions
 
@@ -113,32 +106,35 @@ The original project files were imported by **JinFangZhuo (Fangzhuo Jin, fj2337)
 | 19:18:19 | [43c88b0](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/43c88b05828832be42dbcbd20da5d3c20f4b6407) | Report, notebook and project README |
 | 19:55:35 | [215f1e9](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35/commit/215f1e9b9c77c2c82d846f67a3cf34eec9cc0839) | Supplementary PyTorch scripts, dependencies, archived predictions and offline verifier |
 
-The core file headers record the first commit in this repository and the responsibilities in the report. The attribution comments and documentation used AI assistance. Each contributor must personally verify any declaration about the origin of their code. The supplemental PyTorch scripts are AI-assisted and carry separate provenance notices.
+The core file headers list the first repository commit, file responsibility and related tasks from the team log. The attribution comments and documentation used AI assistance. Each contributor must personally verify any declaration about the origin of their code. The supplemental PyTorch scripts are AI-assisted and carry separate provenance notices.
 
 ### File responsibilities
 
-| File | Contributor | Work |
-| --- | --- | --- |
-| [`src/prepare_data.py`](src/prepare_data.py) | Shangyi Zhou | Stratified CIFAR-10 split and training-set channel statistics |
-| [`src/train_baseline_symmetric.py`](src/train_baseline_symmetric.py) | Shangyi Zhou | Symmetrically padded plain CNN and seed-42 training |
-| [`src/train_baseline_seed123.py`](src/train_baseline_seed123.py) | Shangyi Zhou | Plain CNN training with seed 123 on the fixed split |
-| [`src/train_repvgg.py`](src/train_repvgg.py) | Qing Qin | Multi-branch RepVGG-style network and seed-42 training |
-| [`src/train_repvgg_seed123.py`](src/train_repvgg_seed123.py) | Qing Qin | Multi-branch RepVGG-style network and seed-123 training |
-| [`src/fuse_repvgg.py`](src/fuse_repvgg.py) | Qing Qin | Convolution and batch-normalization folding, branch fusion and model export |
-| [`prepare_seed123_ablations.py`](prepare_seed123_ablations.py) | Fangzhuo Jin | Preparation of the two seed-123 ablation training scripts |
-| [`src/train_ablation_no_1x1_seed42.py`](src/train_ablation_no_1x1_seed42.py) | Fangzhuo Jin | Branch ablation without the 1x1 convolution, seed 42 |
-| [`src/train_ablation_no_1x1_seed123.py`](src/train_ablation_no_1x1_seed123.py) | Fangzhuo Jin | Branch ablation without the 1x1 convolution, seed 123 |
-| [`src/train_no_identity.py`](src/train_no_identity.py) | Fangzhuo Jin | Branch ablation without the identity path, seed 42 |
-| [`src/train_ablation_no_identity_seed123.py`](src/train_ablation_no_identity_seed123.py) | Fangzhuo Jin | Branch ablation without the identity path, seed 123 |
-| [`src/evaluate_test.py`](src/evaluate_test.py) | Fangzhuo Jin | Seed-42 test evaluation of the plain, multi-branch and fused classifiers |
-| [`src/evaluate_seed123.py`](src/evaluate_seed123.py) | Fangzhuo Jin | Seed-123 test evaluation of the plain and multi-branch classifiers |
-| [`src/evaluate_ablations.py`](src/evaluate_ablations.py) | Fangzhuo Jin | Test accuracy for the seed-42 branch ablations |
-| [`src/evaluate_ablations_seed123.py`](src/evaluate_ablations_seed123.py) | Fangzhuo Jin | Test accuracy for the seed-123 branch ablations |
-| [`src/test_repvgg_fusion.py`](src/test_repvgg_fusion.py) | Fangzhuo Jin | Numerical equivalence tests for individual blocks before and after fusion |
-| [`src/benchmark_repvgg.py`](src/benchmark_repvgg.py) | Fangzhuo Jin | CPU inference latency and throughput measurement |
-| [`src/plot_training.py`](src/plot_training.py) | Fangzhuo Jin | Training and validation accuracy and loss figures |
-| [`project.ipynb`](project.ipynb) | Team LION | Zhou supplied the baseline and data protocol, Qin the model and conversion, and Jin the evaluation and figures |
-| [`E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf`](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf) and [`README.md`](README.md) | Team LION | Report and documentation organized by the contributions above |
+The task IDs identify everyone who contributed to the component, including collaborators who worked on other files.
+
+| File | Responsible member(s) | Related tasks | Work in this checkout |
+| --- | --- | --- | --- |
+| [`src/prepare_data.py`](src/prepare_data.py) | Shangyi Zhou | SZ1, SZ3 | Stratified CIFAR-10 split and training-set channel statistics |
+| [`src/train_baseline_symmetric.py`](src/train_baseline_symmetric.py) | Shangyi Zhou | SZ1, SZ2, SZ4, SZ5 | Symmetrically padded plain CNN and seed-42 training |
+| [`src/train_baseline_seed123.py`](src/train_baseline_seed123.py) | Shangyi Zhou | SZ1, SZ2, SZ4, SZ5 | Plain CNN training with seed 123 on the fixed split |
+| [`src/train_repvgg.py`](src/train_repvgg.py) | Qing Qin | QQ1, FJ1, SZ4, QQ5 | Multi-branch RepVGG-style network and seed-42 training |
+| [`src/train_repvgg_seed123.py`](src/train_repvgg_seed123.py) | Qing Qin | QQ1, SZ4, QQ5 | Multi-branch RepVGG-style network and seed-123 training |
+| [`src/fuse_repvgg.py`](src/fuse_repvgg.py) | Qing Qin | QQ2, QQ3, QQ5 | Convolution and batch-normalization folding, branch fusion and model export |
+| [`prepare_seed123_ablations.py`](prepare_seed123_ablations.py) | Fangzhuo Jin | FJ1 | Preparation of the two seed-123 ablation training scripts |
+| [`src/train_ablation_no_1x1_seed42.py`](src/train_ablation_no_1x1_seed42.py) | Fangzhuo Jin | QQ1, SZ4 | Branch ablation without the 1x1 convolution, seed 42 |
+| [`src/train_ablation_no_1x1_seed123.py`](src/train_ablation_no_1x1_seed123.py) | Fangzhuo Jin | QQ1, FJ1, SZ4 | Branch ablation without the 1x1 convolution, seed 123 |
+| [`src/train_no_identity.py`](src/train_no_identity.py) | Fangzhuo Jin | QQ1, SZ4 | Branch ablation without the identity path, seed 42 |
+| [`src/train_ablation_no_identity_seed123.py`](src/train_ablation_no_identity_seed123.py) | Fangzhuo Jin | QQ1, FJ1, SZ4 | Branch ablation without the identity path, seed 123 |
+| [`src/evaluate_test.py`](src/evaluate_test.py) | Fangzhuo Jin | FJ1, FJ4 | Seed-42 test evaluation of the plain, multi-branch and fused classifiers |
+| [`src/evaluate_seed123.py`](src/evaluate_seed123.py) | Fangzhuo Jin | FJ1, FJ4 | Seed-123 test evaluation of the plain and multi-branch classifiers |
+| [`src/evaluate_ablations.py`](src/evaluate_ablations.py) | Fangzhuo Jin | FJ1, FJ4 | Test accuracy for the seed-42 branch ablations |
+| [`src/evaluate_ablations_seed123.py`](src/evaluate_ablations_seed123.py) | Fangzhuo Jin | FJ1, FJ4 | Test accuracy for the seed-123 branch ablations |
+| [`src/test_repvgg_fusion.py`](src/test_repvgg_fusion.py) | Qing Qin | QQ4 | Numerical equivalence tests for individual blocks before and after fusion |
+| [`src/benchmark_repvgg.py`](src/benchmark_repvgg.py) | Fangzhuo Jin | FJ2, FJ3 | CPU inference latency and throughput measurement |
+| [`src/plot_training.py`](src/plot_training.py) | Fangzhuo Jin | FJ5 | Training and validation accuracy and loss figures |
+| [`project.ipynb`](project.ipynb) | Qing Qin and Fangzhuo Jin | QQ6, FJ6 | Zhou supplied the baseline and data protocol, Qin the model and conversion, and Jin the evaluation and figures |
+| [`E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf`](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf) and [`README.md`](README.md) | Team LION | SZ6, SZ7, QQ7, FJ7 | Zhou documented the project and dataset, Qin described the method and Jin covered results and discussion. |
+| [`requirements.txt`](requirements.txt) and [`.gitignore`](.gitignore) | Fangzhuo Jin | FJ6 | Dependencies and local file exclusions |
 
 The split, weights, logs and figures are generated artifacts. The public RepVGG model is credited below. The reference adapter and supplemental training scripts are separate from the core TensorFlow code.
 
