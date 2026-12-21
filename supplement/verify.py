@@ -1,4 +1,4 @@
-# Team LION | Supplementary experiments | Work plan: week 4 of 4.
+# Team LION | Supplementary experiments | Archived before the four-week plan.
 # Date added: 2026-12-20 (ET) | Repository submitter: JinFangZhuo (fj2337).
 # Written with OpenAI Codex assistance. Separate from the core student Keras project.
 # Purpose: Offline verification of archived metrics and per-image predictions.

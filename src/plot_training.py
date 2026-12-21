@@ -1,7 +1,8 @@
 # Date (first repository commit): 2026-12-20T19:18:18-05:00 | JinFangZhuo | b5c40b5
 # Written by (per team responsibility table): Fangzhuo Jin <fj2337@columbia.edu>
 # Contribution: Training and validation accuracy and loss figures.
-# Team LION | Project share: 33.3% | Work plan: week 4 of 4.
+# Team LION | Original project share: 33.3%. Planned follow-up (see README):
+# W2 (2026-12-28 to 2027-01-03): FJ7 Fangzhuo Jin, FJ4 Fangzhuo Jin.
 # Provenance: existing team Keras code. AI assistance added attribution comments.
 # Individual authorship and originality declarations require the contributor's confirmation.
 

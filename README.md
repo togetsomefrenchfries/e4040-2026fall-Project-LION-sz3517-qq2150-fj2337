@@ -6,7 +6,7 @@ e4040-2026fall-Project-LION-sz3517-qq2150-fj2337
 **Team LION · ECBM E4040 · Fall 2026**<br>
 The second line gives the intended Classroom50 project name. The GitHub repository retains its automatically assigned group number 35.
 
-[Project report](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf) · [Results notebook](project.ipynb) · [Supplementary measurements](results/supplement/)
+[GitHub repository](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35) · [Project report](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf) · [Results notebook](project.ipynb) · [Supplementary measurements](results/supplement/)
 
 We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch RepVGG-style network. Both have two blocks in each of four stages (32, 64, 128, 256 channels). Training uses 45,000 CIFAR-10 samples, a stratified 5,000-image validation split and the official 10,000-image test set. Splits and normalization statistics are stored in `data/cifar10_split.npz`. Source data are downloaded by `tensorflow.keras.datasets.cifar10` from https://www.cs.toronto.edu/~kriz/cifar.html (Keras download mirror).
 
@@ -35,7 +35,7 @@ We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch Re
 
 ## Team contributions
 
-Each member contributed one third of the project. The shares below are rounded to one decimal place. They describe total project work, including experiments and writing. File credits follow the responsibilities in the report and do not measure lines of code.
+Table X of the current report credits each member with one third of the original project (33.3% rounded). The [four-week work plan](#four-week-work-plan) estimates the hours for the next round of work separately.
 
 | Member | Share | Work and code | Report sections |
 | --- | ---: | --- | --- |
@@ -45,14 +45,66 @@ Each member contributed one third of the project. The shares below are rounded t
 
 ### Four-week work plan
 
-The week labels organize the project by task. They are a planning outline. The Git timestamps below document when files actually entered this repository.
+**December 21, 2026 – January 17, 2027.** Each row below describes one planned commit. The estimates cover 64 hours across 20 tasks. The [recorded submissions](#recorded-submissions) section lists the actual Git history separately. Paths in the plan include proposed files and outputs. The current run instructions still refer to the existing code.
 
-| Planned week | Work | Responsibilities from the report |
-| --- | --- | --- |
-| 1 | Paper review, task definition and data preparation | Zhou prepared the split and normalization. Qin covered the paper and model design. Jin covered the evaluation criteria. |
-| 2 | Baseline and multi-branch training | Zhou covered the plain CNN. Qin covered the multi-branch model. Both use the same split. |
-| 3 | Structural conversion and ablations | Qin covered branch folding. Jin covered equivalence tests and branch-removal experiments. |
-| 4 | Evaluation, timing, figures and write-up | Jin covered tests, plots and the results notebook. All members share report responsibilities as listed above. Supplementary comparisons are separately credited below. |
+| Member | Planned commits | Estimated hours | Share of planned hours |
+| --- | ---: | ---: | ---: |
+| Shangyi Zhou (sz3517) | 6 | 20 | 31.25% |
+| Qing Qin (qq2150) | 6 | 20 | 31.25% |
+| Fangzhuo Jin (fj2337) | 8 | 24 | 37.50% |
+| **Total** | **20** | **64** | **100%** |
+
+**Merge order.** Merge the Week 1 model and data utilities before starting Week 2 training and evaluation. In Week 3, Qing Qin merges the notebook demonstration before Fangzhuo Jin edits the same notebook.
+
+**Final week.** Each member should verify authorship, add an accurate declaration to the files or sections they wrote and personally upload the final PDF to CourseWorks. Keep the course-named PDF in the repository root.
+
+#### W1 · Shared data and model code · 19 h
+
+2026-12-21 to 2026-12-27
+
+| Task | Assigned member | Planned change | Target files or outputs | Hours |
+| --- | --- | --- | --- | ---: |
+| SZ1 | Shangyi Zhou | Extract CIFAR-10 loading, splitting and augmentation. | `utils/data.py` | 3 |
+| SZ2 | Shangyi Zhou | Extract the plain CNN builder. | `models/baseline.py` | 2 |
+| QQ1 | Qing Qin | Implement selectable 1×1 and identity branches in the shared RepVGG block and model. | `models/repvgg.py` | 4 |
+| QQ2 | Qing Qin | Move Conv-BN folding and branch fusion out of `src/fuse_repvgg.py`. Cite [Ding et al., §3.3](https://arxiv.org/pdf/2101.03697). | `models/fusion.py` | 3 |
+| FJ1 | Fangzhuo Jin | Consolidate `src/evaluate_*.py`, relocate the ablation helper and correct the comments in `src/train_repvgg.py`. | `utils/evaluate.py`, `scripts/prepare_seed123_ablations.py` | 4 |
+| FJ2 | Fangzhuo Jin | Adapt the CPU timing script to include the independently trained plain model. | `scripts/benchmark.py` | 3 |
+
+#### W2 · Training, evaluation and timing · 23 h
+
+2026-12-28 to 2027-01-03
+
+| Task | Assigned member | Planned change | Target files or outputs | Hours |
+| --- | --- | --- | --- | ---: |
+| SZ3 | Shangyi Zhou | Unify the existing `src/train_*.py` entry points. Support `--model`, `--seed` and `--weight_decay`. | `scripts/train.py` | 5 |
+| SZ4 | Shangyi Zhou | Retrain the plain CNN on GPU with weight decay 1e-4 and seeds 42 and 123. | `results/baseline_wd_seed42/`, `results/baseline_wd_seed123/` | 3 |
+| QQ3 | Qing Qin | Port the block equivalence tests and document the new model modules. | `scripts/test_fusion.py`, `models/*.py` | 3 |
+| QQ4 | Qing Qin | Retrain RepVGG on GPU with weight decay 1e-4 and both seeds. Check fusion equivalence. | `results/repvgg_wd_seed42/`, `results/repvgg_wd_seed123/`, `results/repvgg_fusion/` | 4 |
+| FJ3 | Fangzhuo Jin | Time plain, unfused and fused inference on the same GPU. | `results/benchmark/benchmark_results_gpu.json` | 3 |
+| FJ4 | Fangzhuo Jin | Evaluate both weight-decay runs and publish their learning curves. | `results/final_evaluation/test_results_wd*.json`, `results/figures/*_wd.png` | 3 |
+| FJ7 | Fangzhuo Jin | Extract reusable plots for multiple runs from `src/plot_training.py`. | `utils/plotting.py`, `scripts/plot_training.py` | 2 |
+
+#### W3 · Documentation and notebook · 11 h
+
+2027-01-04 to 2027-01-10
+
+| Task | Assigned member | Planned change | Target files or outputs | Hours |
+| --- | --- | --- | --- | ---: |
+| SZ5 | Shangyi Zhou | Document every file, dataset and directory in the reorganized repository. | `README.md` | 3 |
+| QQ5 | Qing Qin | Import the shared model modules and demonstrate fusion on one block. | `project.ipynb` | 3 |
+| FJ5 | Fangzhuo Jin | Add weight-decay results and the three-model inference table after QQ5 merges. | `project.ipynb` | 3 |
+| FJ8 | Fangzhuo Jin | Pin dependency versions, ignore temporary outputs and retire the redundant `results/benchmark/benchmark_results.json`. | `requirements.txt`, `.gitignore` | 2 |
+
+#### W4 · Report and submission · 11 h
+
+2027-01-11 to 2027-01-17
+
+| Task | Assigned member | Planned change | Target files or outputs | Hours |
+| --- | --- | --- | --- | ---: |
+| SZ6 | Shangyi Zhou | Revise the introduction and dataset sections. Compare the paper’s settings with ours in a table. Link the report and repository. | Report source, `README.md` | 4 |
+| QQ6 | Qing Qin | Revise the method section, describe the study as a scaled-down reproduction and correct reference [2]. | Report source | 3 |
+| FJ6 | Fangzhuo Jin | Integrate verified results into Results and Discussion, add the GitHub link and export the course-named PDF. | [Project PDF](E4040.2026Fall.LION.report.sz3517.qq2150.fj2337.pdf) | 4 |
 
 ### Recorded submissions
 
