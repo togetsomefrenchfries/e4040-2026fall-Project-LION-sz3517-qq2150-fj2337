@@ -1,0 +1,5 @@
+dataset,seed,epoch,through_step,upstream_train_top1_pct,upstream_train_loss,upstream_last_logged_step,independent_train_top1_pct,independent_train_loss,independent_last_logged_step
+mini,42,9,900,13.734375,3.664245,1000,14.90625,3.597655,6000
+mini,123,9,900,14.382812,3.612526,950,14.445313,3.606689,6000
+tiny,42,6,2346,31.832999,2.87901,2737,32.606,2.841741,2346
+tiny,123,6,2346,31.621,2.897127,2737,32.084998,2.870001,2737

@@ -1,18 +1,168 @@
-# RepVGG Structural Reparameterization on CIFAR-10
+sz3517 Shangyi Zhou, qq2150 Qing Qin, fj2337 Fangzhuo Jin<br>
+e4040-2026fall-Project-LION-sz3517-qq2150-fj2337
 
-Team LION · ECBM E4040
+# RepVGG Structural Reparameterization on CIFAR-10 and ImageNet Subsets
+
+**Team LION · ECBM E4040 · Fall 2026**<br>
+The second line gives the intended Classroom50 project name. The GitHub repository retains its automatically assigned group number 35.
+
+[GitHub repository](https://github.com/ecbme4040/e4040-2026fall-e4040-2026fall-project-group-35) · [Project report](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf) · [Results notebook](project.ipynb) · [Supplementary measurements](results/supplement/)
 
 We compare a compact plain 3x3 Conv-BN-ReLU network to a matched multi-branch RepVGG-style network. Both have two blocks in each of four stages (32, 64, 128, 256 channels). Training uses 45,000 CIFAR-10 samples, a stratified 5,000-image validation split and the official 10,000-image test set. Splits and normalization statistics are stored in `data/cifar10_split.npz`. Source data are downloaded by `tensorflow.keras.datasets.cifar10` from https://www.cs.toronto.edu/~kriz/cifar.html (Keras download mirror).
 
+## TensorFlow replication of the full RepVGG architecture
+
+[TensorFlow implementation and commands](tf_repvgg/README.md) · [Saved measurements](results/tensorflow_b0/) · [Paper, Tables 2, 3 and 6](https://arxiv.org/pdf/2101.03697)
+
+The new TensorFlow/Keras package implements the complete **28-block RepVGG-B0**. Stage depths are 1, 4, 6, 16 and 1. The default model has 224 × 224 inputs and 1,000 outputs. Its deployment graph contains 28 biased 3 × 3 convolutions, no batch normalization or branch additions, and 14,339,048 parameters including the classifier. The package also provides A0–A2, B1–B3 and grouped variants. It requires no PyTorch code or weights.
+
+Run `python -m tf_repvgg.verify` from the repository root to test full-size forward propagation, gradients, conversion and Keras serialization with synthetic inputs. Run `python results/tensorflow_b0/check.py` to verify the separate real-data experiments offline. The new implementation and experiment tools were written with AI assistance after the course report. The PDF's existing Tables VI–IX describe the earlier PyTorch experiments.
+
+### TensorFlow B0 results on the lab accelerator
+
+Each row uses one training seed (42). The four configurations share the same training budget within each dataset. The ImageNet subset keeps the original 224 × 224 input and five downsampling steps. The CIFAR-10 adaptation changes the first stride to 1. Both tasks replace the classifier. The standard 1,000-class model was [checked separately on the accelerator](results/tensorflow_b0/verification_dcu.json) with synthetic inputs.
+
+| Evaluation | Plain | + 1×1 only | + Identity only | Full | Full minus plain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CIFAR-10 test, 20 epochs | 52.87% | 70.17% | 83.82% | 81.16% | +28.29 pp |
+| 100-class ImageNet subset validation, 10 epochs | 4.70% | 4.56% | 23.12% | 18.31% | +13.61 pp |
+
+We selected the CIFAR-10 checkpoint by validation accuracy and scored it on all 10,000 test images. On the 100-class subset we used the final checkpoint at step 1,000 and excluded four duplicate or overlapping validation images, leaving 4,996. Across all eight runs, fusion preserved 59,984 of 59,984 predicted labels. One seed and shorter schedules limit comparisons with the paper’s ImageNet-1K benchmark.
+
+[Training curves and held-out results](results/tensorflow_b0/accuracy.png) · [Runtime and file checksums](results/tensorflow_b0/environment.json) · [Regenerate the plot](results/tensorflow_b0/plot.py)
+
+## Repository layout
+
+```text
+.
+|-- E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf
+|-- project.ipynb
+|-- README.md
+|-- requirements.txt
+|-- prepare_seed123_ablations.py
+|-- data/
+|   `-- cifar10_split.npz
+|-- src/                         # Preparation, training, fusion and evaluation
+|-- tf_repvgg/                   # Full TensorFlow model family, training, fusion and tests
+|-- supplement/                  # Separate PyTorch training and verification tools
+`-- results/
+    |-- baseline_*/              # Plain classifier runs
+    |-- repvgg*/                 # Multi-branch runs and fused checkpoint
+    |-- ablation_*/              # Branch-removal runs and evaluations
+    |-- final_evaluation/        # CIFAR-10 test results
+    |-- benchmark/               # CPU inference measurements
+    |-- figures/                 # Learning curves
+    |-- tensorflow_b0/           # New TensorFlow B0 logs, measurements and predictions
+    `-- supplement/              # Logs, manifests and per-image predictions
+```
+
 ## Team contributions
 
-| Member | Work and Code Contribution | Report Contribution |
-| --- | --- | --- |
-| Shangyi Zhou (sz3517) | CIFAR-10 preprocessing, stratified data splitting, data augmentation, shared training pipeline, baseline CNN implementation and training, and learning curve visualization. (33.33%) | Introduction, problem formulation, dataset preprocessing, baseline architecture, training protocol, and training performance analysis. (33.33%) |
-| Qing Qin (qq2150) | RepVGG-style architecture implementation and training, structural reparameterization, batch normalization folding, branch fusion, and block-level equivalence testing. (33.33%) | Original paper review, related work, RepVGG architecture, mathematical derivation of structural reparameterization, and fusion methodology. (33.33%) |
-| Fangzhuo Jin (fj2337) | Branch ablation experiments, test-set evaluation, full-model equivalence verification, inference benchmarking, and experimental result aggregation. (33.33%) | Experimental workflow, classification results, ablation analysis, fusion evaluation, inference performance, and comparison with the original paper. (33.33%) |
+Team LION reported **21 tasks and 72 hours** across four weeks. Each member contributed **24 hours (33.33%)**, consistent with the equal shares in Table X of the report. All three members worked on code, experiments and documentation.
 
-Team members shared their work with Qing Qin over WeChat, and Qing assembled the project in the team repository. See [contributions by file](CONTRIBUTIONS.md) for source lines, experiment results and report sections, [Table VI](final_report.pdf#page=6) for the contribution shares, and the [development history](DEVELOPMENT.md) for dated commits and model checkpoints.
+| Member | Reported tasks | Code | GPU experiments and evaluation | Notebook, README and report | Total | Share |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shangyi Zhou (sz3517) | 7 | 12 h | 4 h | 8 h | 24 h | 33.33% |
+| Qing Qin (qq2150) | 7 | 13 h | 4 h | 7 h | 24 h | 33.33% |
+| Fangzhuo Jin (fj2337) | 7 | 10 h | 6 h | 8 h | 24 h | 33.33% |
+| **Total** | **21** | **35 h** | **14 h** | **23 h** | **72 h** | **100%** |
+
+### Four-week work log
+
+The team reported completing the project over four weeks, from November 23 through December 20, 2026. Each ID represents one reported task.
+
+The [file index](#file-responsibilities) maps the team's task IDs to the scripts in this repository. The team log refers to shared modules under `models/`, `utils/` and `scripts/`. This version keeps the individual scripts in `src/` and the original results notebook. The archive includes the CIFAR-10 runs and two-model CPU timing. It lacks the separate weight-decay runs and three-model GPU measurements.
+
+#### W1 · 11/23–11/29 · Data and models · 21 h
+
+| Task | Contributor | Work reported by the team | Hours |
+| --- | --- | --- | ---: |
+| SZ1 | Shangyi Zhou | Separated data loading, splitting and augmentation into `utils/data.py`. | 3 |
+| SZ2 | Shangyi Zhou | Built the plain CNN in `models/baseline.py`. | 2 |
+| SZ3 | Shangyi Zhou | Updated `scripts/prepare_data.py` to use the shared data pipeline and checked the split statistics. | 2 |
+| QQ1 | Qing Qin | Implemented the RepVGG block and configurable branches in `models/repvgg.py`. | 4 |
+| QQ2 | Qing Qin | Implemented Conv-BN folding and branch fusion in `models/fusion.py` following [Ding et al., Sec. 3.3](https://arxiv.org/pdf/2101.03697#page=4). | 3 |
+| FJ1 | Fangzhuo Jin | Combined four evaluation scripts in `utils/evaluate.py`, moved `prepare_seed123_ablations.py` to `scripts/` and corrected comments in `src/train_repvgg.py`. | 4 |
+| FJ2 | Fangzhuo Jin | Added plain baseline timing to `scripts/benchmark.py`. | 3 |
+
+#### W2 · 11/30–12/6 · Training, evaluation and timing · 28 h
+
+| Task | Contributor | Work reported by the team | Hours |
+| --- | --- | --- | ---: |
+| SZ4 | Shangyi Zhou | Consolidated the training scripts in `scripts/train.py` with `--model`, `--seed` and `--weight_decay`. | 5 |
+| SZ5 | Shangyi Zhou | Trained the baseline on GPU with weight decay 1e-4 at seeds 42 and 123 (`results/baseline_wd_seed*/`). | 4 |
+| QQ3 | Qing Qin | Updated `scripts/fuse.py` to call `models/fusion.py`. | 3 |
+| QQ4 | Qing Qin | Updated `scripts/test_fusion.py` to use the shared modules and documented `models/*.py`. | 3 |
+| QQ5 | Qing Qin | Trained RepVGG on GPU with weight decay 1e-4 at both seeds and checked fusion equivalence (`results/repvgg_wd_seed*/` and `results/repvgg_fusion/`). | 4 |
+| FJ3 | Fangzhuo Jin | Timed the baseline, unfused RepVGG and fused RepVGG on GPU (`results/benchmark/benchmark_results_gpu.json`). | 3 |
+| FJ4 | Fangzhuo Jin | Evaluated the weight-decay runs and recorded test scores in `results/final_evaluation/test_results_wd*.json`. | 3 |
+| FJ5 | Fangzhuo Jin | Separated plotting into `utils/plotting.py` and `scripts/plot_training.py` and generated comparison curves (`results/figures/*_wd.png`). | 3 |
+
+#### W3 · 12/7–12/13 · Documentation and notebook · 11 h
+
+| Task | Contributor | Work reported by the team | Hours |
+| --- | --- | --- | ---: |
+| SZ6 | Shangyi Zhou | Documented the dataset, repository layout and file responsibilities in `README.md`. | 4 |
+| QQ6 | Qing Qin | Added a single-block fusion demonstration using the shared modules in `project.ipynb`. | 3 |
+| FJ6 | Fangzhuo Jin | Added weight-decay and baseline timing tables to `project.ipynb`, pinned dependencies in `requirements.txt`, updated `.gitignore` and cleaned up temporary benchmark output. | 4 |
+
+#### W4 · 12/14–12/20 · Report and submission · 12 h
+
+| Task | Contributor | Work reported by the team | Hours |
+| --- | --- | --- | ---: |
+| SZ7 | Shangyi Zhou | Wrote the introduction and dataset sections, compared the paper’s settings with ours and linked the report and repository in `README.md`. | 4 |
+| QQ7 | Qing Qin | Wrote the method section, described the study as a scaled-down reproduction and corrected reference [2]. | 4 |
+| FJ7 | Fangzhuo Jin | Updated the results and discussion, added the GitHub link and exported [E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf). | 4 |
+
+### File responsibilities
+
+The task IDs identify everyone who contributed to the component, including collaborators who worked on other files.
+
+| File | Responsible member(s) | Related tasks | Work in this checkout |
+| --- | --- | --- | --- |
+| [`src/prepare_data.py`](src/prepare_data.py) | Shangyi Zhou | SZ1, SZ3 | Stratified CIFAR-10 split and training-set channel statistics |
+| [`src/train_baseline_symmetric.py`](src/train_baseline_symmetric.py) | Shangyi Zhou | SZ1, SZ2, SZ4, SZ5 | Symmetrically padded plain CNN and seed-42 training |
+| [`src/train_baseline_seed123.py`](src/train_baseline_seed123.py) | Shangyi Zhou | SZ1, SZ2, SZ4, SZ5 | Plain CNN training with seed 123 on the fixed split |
+| [`src/train_repvgg.py`](src/train_repvgg.py) | Qing Qin | QQ1, FJ1, SZ4, QQ5 | Multi-branch RepVGG-style network and seed-42 training |
+| [`src/train_repvgg_seed123.py`](src/train_repvgg_seed123.py) | Qing Qin | QQ1, SZ4, QQ5 | Multi-branch RepVGG-style network and seed-123 training |
+| [`src/fuse_repvgg.py`](src/fuse_repvgg.py) | Qing Qin | QQ2, QQ3, QQ5 | Convolution and batch-normalization folding, branch fusion and model export |
+| [`prepare_seed123_ablations.py`](prepare_seed123_ablations.py) | Fangzhuo Jin | FJ1 | Preparation of the two seed-123 ablation training scripts |
+| [`src/train_ablation_no_1x1_seed42.py`](src/train_ablation_no_1x1_seed42.py) | Fangzhuo Jin | QQ1, SZ4 | Branch ablation without the 1x1 convolution, seed 42 |
+| [`src/train_ablation_no_1x1_seed123.py`](src/train_ablation_no_1x1_seed123.py) | Fangzhuo Jin | QQ1, FJ1, SZ4 | Branch ablation without the 1x1 convolution, seed 123 |
+| [`src/train_no_identity.py`](src/train_no_identity.py) | Fangzhuo Jin | QQ1, SZ4 | Branch ablation without the identity path, seed 42 |
+| [`src/train_ablation_no_identity_seed123.py`](src/train_ablation_no_identity_seed123.py) | Fangzhuo Jin | QQ1, FJ1, SZ4 | Branch ablation without the identity path, seed 123 |
+| [`src/evaluate_test.py`](src/evaluate_test.py) | Fangzhuo Jin | FJ1, FJ4 | Seed-42 test evaluation of the plain, multi-branch and fused classifiers |
+| [`src/evaluate_seed123.py`](src/evaluate_seed123.py) | Fangzhuo Jin | FJ1, FJ4 | Seed-123 test evaluation of the plain and multi-branch classifiers |
+| [`src/evaluate_ablations.py`](src/evaluate_ablations.py) | Fangzhuo Jin | FJ1, FJ4 | Test accuracy for the seed-42 branch ablations |
+| [`src/evaluate_ablations_seed123.py`](src/evaluate_ablations_seed123.py) | Fangzhuo Jin | FJ1, FJ4 | Test accuracy for the seed-123 branch ablations |
+| [`src/test_repvgg_fusion.py`](src/test_repvgg_fusion.py) | Qing Qin | QQ4 | Numerical equivalence tests for individual blocks before and after fusion |
+| [`src/benchmark_repvgg.py`](src/benchmark_repvgg.py) | Fangzhuo Jin | FJ2, FJ3 | CPU inference latency and throughput measurement |
+| [`src/plot_training.py`](src/plot_training.py) | Fangzhuo Jin | FJ5 | Training and validation accuracy and loss figures |
+| [`project.ipynb`](project.ipynb) | Qing Qin and Fangzhuo Jin | QQ6, FJ6 | Zhou supplied the baseline and data protocol, Qin the model and conversion, and Jin the evaluation and figures |
+| [`E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf`](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf) and [`README.md`](README.md) | Team LION | SZ6, SZ7, QQ7, FJ7 | Zhou documented the project and dataset, Qin described the method and Jin covered results and discussion. |
+| [`requirements.txt`](requirements.txt) and [`.gitignore`](.gitignore) | Fangzhuo Jin | FJ6 | Dependencies and local file exclusions |
+
+The split, weights, logs and figures are generated artifacts. The public RepVGG model is credited below. The reference adapter and supplemental training scripts are separate from the core TensorFlow code.
+
+## Additional experiments
+
+**Verify archived results** with `python supplement/verify.py` from the root. This requires NumPy only and checks Tables VI–IX against the per-image predictions and matching training epochs. The [supplementary guide](supplement/README.md) lists each training and data preparation script, its inputs and commands for fresh runs. Use the [separate PyTorch dependencies](supplement/requirements.txt) for those runs. No ImageNet download is triggered by the notebook or verifier.
+
+The [report](E4040.2026Fall.LION.report.fj2337.qq2150.sz3517.pdf) separates original paper values, completed local evaluations and interrupted training. Pages 6 and 7 cover the supplementary work. The independent implementation retained B0's 28 blocks. The 32-pixel models use first-layer stride 1. The 224-pixel models retain all five stride-2 stage entries. Every supplementary run started from random initialization.
+
+| Completed comparison | Plain Top-1 | Full Top-1 | Difference |
+| --- | ---: | ---: | ---: |
+| Compact Keras, CIFAR-10 test, 50 epochs | 89.75% | 88.42% | -1.33 pp |
+| B0, CIFAR-10 test, 20 epochs | 68.140% | 86.025% | +17.885 pp |
+| B0, custom ImageNet 100-class validation, 60 epochs | 24.14% | 48.00% | +23.86 pp |
+
+Each row averages seeds 42 and 123. The rows use different training settings. On the custom subset the strongest variant retained the identity branch and omitted the 1×1 branch (50.62%). See the [20-epoch CIFAR-10 records](results/supplement/cifar10_20epochs.csv), [1,000-step size comparison](results/supplement/imagenet100_1000steps.csv) and [60-epoch ablations](results/supplement/imagenet100_60epochs.csv). The 100 classes were sampled from available [ImageNet](https://www.image-net.org/) files. The [selection](results/supplement/selection.json) records local shard filenames. Four [duplicate or overlapping](results/supplement/duplicates.json) validation files were excluded from the main 4,996-image analysis. Raw metrics use all 5,000 images.
+
+The authors' [MIT-licensed RepVGG code at eae7c520](https://github.com/DingXiaoH/RepVGG/tree/eae7c5204001eaf195bbe2ee72fb6a37855cce33) supplied the full B0 constructor and deployment conversion. Both implementations used the same external training loop. The author-model runs stopped before validation. [Matched training records](results/supplement/matched_training.csv) give mean training Top-1 of 14.06% versus 14.68% at epoch 9 on the custom subset, and 31.73% versus 32.35% at epoch 6 on [Tiny ImageNet](https://cs231n.stanford.edu/tiny-imagenet-200.zip), with the authors' model listed first. No paired CIFAR training runs started.
+
+For each seed, use the two 50-update windows ending at steps 850 and 900 in the [independent](results/supplement/imagenet100_history.json) and [interrupted](results/supplement/stopped.json) histories to calculate the epoch-9 training mean. Tiny ImageNet uses the entry at step 2,346. Average the two seeds within each implementation. [Initialization checks](results/supplement/preflight.json) and [weight-transfer results](results/supplement/transfers.json) test equivalence separately. Transferring two independent checkpoints to the authors' model yielded identical predictions in 128 of 128 comparisons on the same 64 images.
+
+The notebook summarizes these archived measurements without retraining. The installation and reproduction commands below cover the original TensorFlow experiments.
 
 ## Review the results
 

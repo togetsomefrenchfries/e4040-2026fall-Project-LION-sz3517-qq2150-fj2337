@@ -1,4 +1,13 @@
-﻿import json
+# Date (first repository commit): 2026-12-20T19:18:16-05:00 | JinFangZhuo | 2fd94de
+# Team LION | Qing Qin <qq2150@columbia.edu> | 33.33% of total project hours
+# Contribution: Convolution and batch-normalization folding, branch fusion and model export.
+# Team log W1 (11/23-11/29) | QQ2 Qing Qin | Conv-BN folding and branch fusion.
+# Team log W2 (11/30-12/6) | QQ3 Qing Qin | fusion entry point.
+# Team log W2 (11/30-12/6) | QQ5 Qing Qin | RepVGG experiments and fusion checks.
+# Provenance: existing team Keras code. AI assistance added attribution comments.
+# Individual authorship and originality declarations require the contributor's confirmation.
+
+import json
 from pathlib import Path
 
 import numpy as np

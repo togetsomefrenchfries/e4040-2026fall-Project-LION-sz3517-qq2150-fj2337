@@ -1,0 +1,12 @@
+{
+  "images": 4996,
+  "correct": 235,
+  "top1": 0.04703763010408327,
+  "top5": 0.16152922337870296,
+  "fused_top1": 0.04703763010408327,
+  "matching_predictions": 4996,
+  "max_abs_logit_error": 6.973743438720703e-06,
+  "selected_epoch": 10,
+  "fit_seconds": 188.98300076182932,
+  "split": "validation"
+}

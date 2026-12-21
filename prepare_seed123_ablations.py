@@ -1,3 +1,10 @@
+# Date (first repository commit): 2026-12-20T19:18:18-05:00 | JinFangZhuo | d58d3ba
+# Team LION | Fangzhuo Jin <fj2337@columbia.edu> | 33.33% of total project hours
+# Contribution: Preparation of the two seed-123 ablation training scripts.
+# Team log W1 (11/23-11/29) | FJ1 Fangzhuo Jin | seed-123 ablation preparation.
+# Provenance: existing team Keras code. AI assistance added attribution comments.
+# Individual authorship and originality declarations require the contributor's confirmation.
+
 """Create seed-123 ablation scripts without modifying existing experiments."""
 from pathlib import Path
 

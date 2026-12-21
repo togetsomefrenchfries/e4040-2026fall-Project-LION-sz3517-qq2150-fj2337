@@ -1,0 +1,16 @@
+{
+  "image": "harbor.sourcefind.cn:5443/hcu/admin/base/tensorflow:2.18.0-ubuntu22.04-dtk26.04-py3.10",
+  "digest": "sha256:7f56e1f961c9550a743d767abbc38fc35670ace7c32c9f5b7ae39566d504df57",
+  "accelerator": "Hygon BW",
+  "sha256": {
+    "tf_repvgg/verify.py": "fed98cec00d4c2a6e81cba21ec82a2f1c41fafd601469f5c13971f1d8eadf3e5",
+    "tf_repvgg/data.py": "176fdfe77c8ed91c7d035347c707e32c73a326f55461601aa1e750ed3e5e9f67",
+    "tf_repvgg/test_model.py": "450ddb752b0ae1ec0791459c1df3387f03770ebf728a9248bfedb3d1c2386e3f",
+    "tf_repvgg/train.py": "df582be710513f6e94e8efbe12bc6039d556273f62c78da544f5929a8b091a8f",
+    "tf_repvgg/model.py": "98aecf1db577ee11ad74c1cb3cd339115147e967a39b965be25247f8f1dd4890",
+    "tf_repvgg/__init__.py": "ee6b65098e5162667a594f59201c41f73c2d8a0701d9ab688e63358b216158c7",
+    "data/cifar10_split.npz": "b1def391d3e7b0dc8a0d0ae36688cee70eb6119c942500c36af3483e818f8c5d",
+    "results/supplement/duplicates.json": "5f08bf999b4e236f5c7164bd6499912fbff2da45df8c676f99c2f13add8f5dfd",
+    "results/supplement/selection.json": "8e0c2ff42a24108dc1eb3ead0eee10feb1675efe564c2a1f67010ee737eb6f98"
+  }
+}

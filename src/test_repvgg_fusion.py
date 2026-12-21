@@ -1,4 +1,11 @@
-﻿import numpy as np
+# Date (first repository commit): 2026-12-20T19:18:16-05:00 | JinFangZhuo | 2fd94de
+# Team LION | Qing Qin <qq2150@columbia.edu> | 33.33% of total project hours
+# Contribution: Numerical equivalence tests for individual blocks before and after fusion.
+# Team log W2 (11/30-12/6) | QQ4 Qing Qin | block equivalence tests and model documentation.
+# Provenance: existing team Keras code. AI assistance added attribution comments.
+# Individual authorship and originality declarations require the contributor's confirmation.
+
+import numpy as np
 import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers

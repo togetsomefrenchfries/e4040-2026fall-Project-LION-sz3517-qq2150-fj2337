@@ -1,3 +1,13 @@
+# Date (first repository commit): 2026-12-20T19:18:16-05:00 | JinFangZhuo | 0930e54
+# Team LION | Qing Qin <qq2150@columbia.edu> | 33.33% of total project hours
+# Contribution: Multi-branch RepVGG-style network and seed-42 training.
+# Team log W1 (11/23-11/29) | QQ1 Qing Qin | RepVGG blocks and branch selection.
+# Team log W1 (11/23-11/29) | FJ1 Fangzhuo Jin | training comments.
+# Team log W2 (11/30-12/6) | SZ4 Shangyi Zhou | shared training interface.
+# Team log W2 (11/30-12/6) | QQ5 Qing Qin | RepVGG experiments and fusion checks.
+# Provenance: existing team Keras code. AI assistance added attribution comments.
+# Individual authorship and originality declarations require the contributor's confirmation.
+
 import json
 import math
 import time

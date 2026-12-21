@@ -1,0 +1,26 @@
+[
+  {
+    "data": "mini",
+    "variant": "full",
+    "seed": 42,
+    "tensors": 453,
+    "n": 64,
+    "max_error": 0.0,
+    "matches": 64,
+    "independent_fused_error": 8.58306884765625e-06,
+    "author_fused_error": 1.239776611328125e-05,
+    "fused_matches": 64
+  },
+  {
+    "data": "mini",
+    "variant": "full",
+    "seed": 123,
+    "tensors": 453,
+    "n": 64,
+    "max_error": 0.0,
+    "matches": 64,
+    "independent_fused_error": 9.5367431640625e-06,
+    "author_fused_error": 9.5367431640625e-06,
+    "fused_matches": 64
+  }
+]

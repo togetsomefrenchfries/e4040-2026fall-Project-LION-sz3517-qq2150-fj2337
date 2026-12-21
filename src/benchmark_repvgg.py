@@ -1,4 +1,12 @@
-﻿import json
+# Date (first repository commit): 2026-12-20T19:18:18-05:00 | JinFangZhuo | b5c40b5
+# Team LION | Fangzhuo Jin <fj2337@columbia.edu> | 33.33% of total project hours
+# Contribution: CPU inference latency and throughput measurement.
+# Team log W1 (11/23-11/29) | FJ2 Fangzhuo Jin | baseline timing protocol.
+# Team log W2 (11/30-12/6) | FJ3 Fangzhuo Jin | three-model timing.
+# Provenance: existing team Keras code. AI assistance added attribution comments.
+# Individual authorship and originality declarations require the contributor's confirmation.
+
+import json
 import platform
 import time
 from pathlib import Path

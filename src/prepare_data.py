@@ -1,4 +1,12 @@
-﻿import numpy as np
+# Date (first repository commit): 2026-12-20T19:18:10-05:00 | JinFangZhuo | 8884505
+# Team LION | Shangyi Zhou <sz3517@columbia.edu> | 33.33% of total project hours
+# Contribution: Stratified CIFAR-10 split and training-set channel statistics.
+# Team log W1 (11/23-11/29) | SZ1 Shangyi Zhou | data loading, split and augmentation.
+# Team log W1 (11/23-11/29) | SZ3 Shangyi Zhou | split statistics and validation.
+# Provenance: existing team Keras code. AI assistance added attribution comments.
+# Individual authorship and originality declarations require the contributor's confirmation.
+
+import numpy as np
 from pathlib import Path
 from tensorflow.keras.datasets import cifar10
 
