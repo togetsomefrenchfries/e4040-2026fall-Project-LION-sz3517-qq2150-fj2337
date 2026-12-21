@@ -1,0 +1,92 @@
+{
+  "82cba0cf90d2c00b509f6c264651a21a799a9e4746094afc6f43c9cb10445416": [
+    {
+      "split": "train",
+      "label": 341,
+      "cls": 33,
+      "idx": 59,
+      "name": "0230_01144.jpg",
+      "bytes": 165188
+    },
+    {
+      "split": "train",
+      "label": 342,
+      "cls": 34,
+      "idx": 112,
+      "name": "0104_00129.jpg",
+      "bytes": 165188
+    }
+  ],
+  "f2bf008c188791e821a1a828d8a2a707867d32e017f54137d3f697e3d897f93e": [
+    {
+      "split": "train",
+      "label": 341,
+      "cls": 33,
+      "idx": 68,
+      "name": "0011_00433.jpg",
+      "bytes": 126069
+    },
+    {
+      "split": "train",
+      "label": 342,
+      "cls": 34,
+      "idx": 40,
+      "name": "0146_01193.jpg",
+      "bytes": 126069
+    }
+  ],
+  "0e6b66da41ea54e14ba0ae6fd82705cf1f34c433d8d7d2881eaf1d8fd7a61226": [
+    {
+      "split": "train",
+      "label": 342,
+      "cls": 34,
+      "idx": 23,
+      "name": "0210_00304.jpg",
+      "bytes": 152782
+    },
+    {
+      "split": "val",
+      "label": 341,
+      "cls": 33,
+      "idx": 42,
+      "name": "48_00560.jpg",
+      "bytes": 152782
+    }
+  ],
+  "c24cf1be6f5d6b0ff1e752c20ffe329c5c413bb7376643e1bbfdf3aa6ad09f0e": [
+    {
+      "split": "train",
+      "label": 342,
+      "cls": 34,
+      "idx": 102,
+      "name": "0126_00892.jpg",
+      "bytes": 139551
+    },
+    {
+      "split": "val",
+      "label": 341,
+      "cls": 33,
+      "idx": 1,
+      "name": "01_00702.jpg",
+      "bytes": 139551
+    }
+  ],
+  "2a4d3c5f5d6dcd5819394e3c7d46441128f93b7301f88c83c5c1eda98b046933": [
+    {
+      "split": "val",
+      "label": 402,
+      "cls": 40,
+      "idx": 21,
+      "name": "27_00552.jpg",
+      "bytes": 99342
+    },
+    {
+      "split": "val",
+      "label": 546,
+      "cls": 52,
+      "idx": 30,
+      "name": "44_00773.jpg",
+      "bytes": 99342
+    }
+  ]
+}
