@@ -46,11 +46,11 @@ Team LION reported **21 tasks and 72 hours** across four weeks. Each member cont
 
 ### Four-week work log
 
-The dates and task IDs below follow the team's records. Each ID represents one reported task.
+The team reported completing the project over four weeks, from November 23 through December 20, 2026. Each ID represents one reported task.
 
 The [file index](#file-responsibilities) maps the team's task IDs to the scripts in this repository. The team log refers to shared modules under `models/`, `utils/` and `scripts/`. This version keeps the individual scripts in `src/` and the original results notebook. The archive includes the CIFAR-10 runs and two-model CPU timing. It lacks the separate weight-decay runs and three-model GPU measurements.
 
-#### W1 · 12/21–12/27 · Data and models · 21 h
+#### W1 · 11/23–11/29 · Data and models · 21 h
 
 | Task | Contributor | Work reported by the team | Hours |
 | --- | --- | --- | ---: |
@@ -62,7 +62,7 @@ The [file index](#file-responsibilities) maps the team's task IDs to the scripts
 | FJ1 | Fangzhuo Jin | Combined four evaluation scripts in `utils/evaluate.py`, moved `prepare_seed123_ablations.py` to `scripts/` and corrected comments in `src/train_repvgg.py`. | 4 |
 | FJ2 | Fangzhuo Jin | Added plain baseline timing to `scripts/benchmark.py`. | 3 |
 
-#### W2 · 12/28–1/3 · Training, evaluation and timing · 28 h
+#### W2 · 11/30–12/6 · Training, evaluation and timing · 28 h
 
 | Task | Contributor | Work reported by the team | Hours |
 | --- | --- | --- | ---: |
@@ -75,7 +75,7 @@ The [file index](#file-responsibilities) maps the team's task IDs to the scripts
 | FJ4 | Fangzhuo Jin | Evaluated the weight-decay runs and recorded test scores in `results/final_evaluation/test_results_wd*.json`. | 3 |
 | FJ5 | Fangzhuo Jin | Separated plotting into `utils/plotting.py` and `scripts/plot_training.py` and generated comparison curves (`results/figures/*_wd.png`). | 3 |
 
-#### W3 · 1/4–1/10 · Documentation and notebook · 11 h
+#### W3 · 12/7–12/13 · Documentation and notebook · 11 h
 
 | Task | Contributor | Work reported by the team | Hours |
 | --- | --- | --- | ---: |
@@ -83,7 +83,7 @@ The [file index](#file-responsibilities) maps the team's task IDs to the scripts
 | QQ6 | Qing Qin | Added a single-block fusion demonstration using the shared modules in `project.ipynb`. | 3 |
 | FJ6 | Fangzhuo Jin | Added weight-decay and baseline timing tables to `project.ipynb`, pinned dependencies in `requirements.txt`, updated `.gitignore` and cleaned up temporary benchmark output. | 4 |
 
-#### W4 · 1/11–1/17 · Report and submission · 12 h
+#### W4 · 12/14–12/20 · Report and submission · 12 h
 
 | Task | Contributor | Work reported by the team | Hours |
 | --- | --- | --- | ---: |

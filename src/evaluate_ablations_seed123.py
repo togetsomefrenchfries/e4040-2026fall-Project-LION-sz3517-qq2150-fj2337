@@ -1,8 +1,8 @@
 # Date (first repository commit): 2026-12-20T19:18:18-05:00 | JinFangZhuo | d58d3ba
 # Team LION | Fangzhuo Jin <fj2337@columbia.edu> | 33.33% of total project hours
 # Contribution: Test accuracy for the seed-123 branch ablations.
-# Team log W1 (12/21-12/27) | FJ1 Fangzhuo Jin | shared evaluation logic.
-# Team log W2 (12/28-1/3) | FJ4 Fangzhuo Jin | test evaluation.
+# Team log W1 (11/23-11/29) | FJ1 Fangzhuo Jin | shared evaluation logic.
+# Team log W2 (11/30-12/6) | FJ4 Fangzhuo Jin | test evaluation.
 # Provenance: existing team Keras code. AI assistance added attribution comments.
 # Individual authorship and originality declarations require the contributor's confirmation.
 

@@ -1,10 +1,10 @@
 # Date (first repository commit): 2026-12-20T19:18:10-05:00 | JinFangZhuo | 8884505
 # Team LION | Shangyi Zhou <sz3517@columbia.edu> | 33.33% of total project hours
 # Contribution: Plain CNN training with seed 123 on the fixed split.
-# Team log W1 (12/21-12/27) | SZ1 Shangyi Zhou | data loading, split and augmentation.
-# Team log W1 (12/21-12/27) | SZ2 Shangyi Zhou | plain CNN architecture.
-# Team log W2 (12/28-1/3) | SZ4 Shangyi Zhou | shared training interface.
-# Team log W2 (12/28-1/3) | SZ5 Shangyi Zhou | baseline experiments.
+# Team log W1 (11/23-11/29) | SZ1 Shangyi Zhou | data loading, split and augmentation.
+# Team log W1 (11/23-11/29) | SZ2 Shangyi Zhou | plain CNN architecture.
+# Team log W2 (11/30-12/6) | SZ4 Shangyi Zhou | shared training interface.
+# Team log W2 (11/30-12/6) | SZ5 Shangyi Zhou | baseline experiments.
 # Provenance: existing team Keras code. AI assistance added attribution comments.
 # Individual authorship and originality declarations require the contributor's confirmation.
 
